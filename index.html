@@ -5,47 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100vh;background:#06000F}
-body{font-family:'Inter',system-ui,sans-serif;color:#E8DBF0;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-::selection{background:#FF0044;color:#06000F}
+html,body{min-height:100vh;background:#120F0D}
+body{font-family:'Inter',system-ui,sans-serif;color:#F3EDE7;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:#FF7A3D;color:#120F0D}
 input,select,textarea,button{font-family:inherit;color:inherit}
 input:focus,select:focus,textarea:focus{outline:none}
-input::placeholder,textarea::placeholder{color:#A994B5}
-input,select,textarea{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:#FFE6EE;transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{border-color:#FF0044!important;box-shadow:0 0 0 1px #FF0044!important}
+input::placeholder,textarea::placeholder{color:#B3A79C}
+input,select,textarea{border-radius:8px;background:rgba(243,237,231,.03);border:1px solid rgba(243,237,231,.12);color:#F3EDE7;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:#FF7A3D!important;box-shadow:0 0 0 1px #FF7A3D!important}
 button{cursor:pointer;transition:filter .15s}
 button:hover:not(:disabled){filter:brightness(1.18)}
 button:disabled{opacity:.4;cursor:not-allowed;filter:none}
-@keyframes pulseGlow{0%,100%{box-shadow:0 0 12px rgba(255,0,68,.5),0 0 24px rgba(255,0,68,.25)}50%{box-shadow:0 0 18px rgba(255,0,68,.75),0 0 36px rgba(255,0,68,.35)}}
+@keyframes pulseGlow{0%,100%{opacity:1}50%{opacity:.85}}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .view-content{animation:fadeIn .2s ease}
 .heat-cell{transition:transform .15s;position:relative}
 .heat-cell:hover{transform:scale(1.18);z-index:5}
-.tt-row:hover{background:rgba(255,0,68,0.04)!important}
-.del-btn{background:transparent;border:none;color:#A994B5;font-size:16px;line-height:1;padding:4px 6px}
-.del-btn:hover{color:#FF0044!important;text-shadow:0 0 8px #FF0044;filter:none!important}
-.edit-btn{background:transparent;border:none;color:#A994B5;font-size:13px;line-height:1;padding:4px 6px;letter-spacing:.05em}
-.edit-btn:hover{color:#B864E8!important;text-shadow:0 0 8px #B864E8;filter:none!important}
+.tt-row:hover{background:rgba(255,122,61,0.04)!important}
+.del-btn{background:transparent;border:none;color:#B3A79C;font-size:16px;line-height:1;padding:4px 6px}
+.del-btn:hover{color:#FF7A3D!important;filter:none!important}
+.edit-btn{background:transparent;border:none;color:#B3A79C;font-size:13px;line-height:1;padding:4px 6px;letter-spacing:.05em}
+.edit-btn:hover{color:#FFA273!important;filter:none!important}
 .chip-btn{transition:all .12s;white-space:nowrap}
 .nav-btn{transition:all .15s;white-space:nowrap}
-.nav-btn:hover{color:#FFE6EE!important}
+.nav-btn:hover{color:#F3EDE7!important}
 textarea{resize:vertical;line-height:1.55}
 select{appearance:none;cursor:pointer}
 .week-day-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-.req-hint{font-family:'JetBrains Mono',monospace;font-size:11px;color:#FF4466;letter-spacing:.12em;margin-top:6px}
+.req-hint{font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#EF5A57;margin-top:6px}
 ::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:rgba(255,0,68,0.04)}
-::-webkit-scrollbar-thumb{background:rgba(255,0,68,0.3);border-radius:2px}
-button:focus-visible,a:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid #FFE6EE;outline-offset:2px}
+::-webkit-scrollbar-track{background:rgba(255,122,61,0.04)}
+::-webkit-scrollbar-thumb{background:rgba(255,122,61,0.3);border-radius:2px}
+button:focus-visible,a:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid #F3EDE7;outline-offset:2px}
 .lbl-short{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:700px){
   #app{padding:18px 14px 150px!important}
   header{margin-bottom:18px!important;gap:12px!important}
-  .main-nav{position:fixed;left:0;right:0;bottom:0;z-index:1001;border:none!important;border-top:1px solid rgba(255,0,68,.35)!important;background:rgba(10,2,18,.97)!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;gap:4px!important;backdrop-filter:blur(8px)}
+  .main-nav{position:fixed;left:0;right:0;bottom:0;z-index:1001;border:none!important;border-top:1px solid rgba(255,122,61,.35)!important;background:rgba(23,19,15,.97)!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;gap:4px!important;backdrop-filter:blur(8px)}
   .main-nav .nav-btn{flex:1;padding:10px 2px!important;font-size:11px!important;letter-spacing:.02em!important;text-transform:none!important}
   .lbl-full{display:none}.lbl-short{display:inline}
   #timer-widget{bottom:72px!important;right:12px!important}
@@ -74,7 +74,7 @@ button:focus-visible,a:focus-visible,input[type=checkbox]:focus-visible{outline:
   <meta property="og:type" content="website">
   <meta property="og:image" content="icon-512.png">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#FF0044">
+  <meta name="theme-color" content="#120F0D">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -82,7 +82,7 @@ button:focus-visible,a:focus-visible,input[type=checkbox]:focus-visible{outline:
   <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
-<div style="position:fixed;inset:0;pointer-events:none;z-index:0;background:#07020D"></div>
+<div style="position:fixed;inset:0;pointer-events:none;z-index:0;background:#120F0D"></div>
 
 <div id="app" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:28px 24px 80px"></div>
 
@@ -94,23 +94,23 @@ const KEY='study-tracker-concursos-v2';
 const SB_URL='st-sb-url';
 const SB_KEY_='st-sb-key';
 const DISCS = [
-  {name:'Direito Constitucional',      short:'D.CONST', color:'#FF2D66', sub:'CF/88 | JURIS'},
-  {name:'Direito Administrativo',      short:'D.ADM',   color:'#FF5577', sub:'9.784 | 8.112 | 14.133'},
-  {name:'Regulação e Agências',        short:'REGUL',   color:'#FF8844', sub:'13.848 | AIR | ECON. REG.'},
-  {name:'LGPD',                        short:'LGPD',    color:'#D946A8', sub:'13.709 | ANPD'},
-  {name:'Direito Digital / Marco Civil',short:'D.DIG',  color:'#B864E8', sub:'LEI 12.965 | ECA DIGITAL'},
-  {name:'Segurança da Informação',     short:'DADOS/TI',color:'#8A7CFF', sub:'DADOS | NUVEM | ISO 27001'},
-  {name:'Governança de IA',            short:'GOV.IA',  color:'#5AC8FF', sub:'PL 2.338 | EU AI ACT'},
-  {name:'Ética e Integridade',         short:'ÉTICA',   color:'#39FF7A', sub:'DEC. 1.171 | LEI 12.813'},
-  {name:'Língua Portuguesa',           short:'PORT',    color:'#FFB400', sub:'GRAMÁTICA | TEXTO'},
-  {name:'Língua Inglesa',              short:'INGL',    color:'#66CCFF', sub:'LEITURA TÉCNICA'}
+  {name:'Direito Constitucional',      short:'D.CONST', color:'#E8735A', sub:'CF/88 | JURIS'},
+  {name:'Direito Administrativo',      short:'D.ADM',   color:'#F2A65A', sub:'9.784 | 8.112 | 14.133'},
+  {name:'Regulação e Agências',        short:'REGUL',   color:'#E9C46A', sub:'13.848 | AIR | ECON. REG.'},
+  {name:'LGPD',                        short:'LGPD',    color:'#D98BA6', sub:'13.709 | ANPD'},
+  {name:'Direito Digital / Marco Civil',short:'D.DIG',  color:'#B3A6E8', sub:'LEI 12.965 | ECA DIGITAL'},
+  {name:'Segurança da Informação',     short:'DADOS/TI',color:'#7A9CC6', sub:'DADOS | NUVEM | ISO 27001'},
+  {name:'Governança de IA',            short:'GOV.IA',  color:'#5FB7C9', sub:'PL 2.338 | EU AI ACT'},
+  {name:'Ética e Integridade',         short:'ÉTICA',   color:'#95C9A9', sub:'DEC. 1.171 | LEI 12.813'},
+  {name:'Língua Portuguesa',           short:'PORT',    color:'#C7B38A', sub:'GRAMÁTICA | TEXTO'},
+  {name:'Língua Inglesa',              short:'INGL',    color:'#A8C77F', sub:'LEITURA TÉCNICA'}
 ];
 function getDiscs(){
   const base = DISCS.map(d=>({...d}));
   if(S.customDiscs&&S.customDiscs.length>0){
     S.customDiscs.forEach(c=>{
       if(c.name&&!base.find(b=>b.name===c.name)){
-        base.push({name:c.name,short:c.short||c.name.slice(0,8).toUpperCase(),color:c.color||'#B864E8',sub:c.sub||''});
+        base.push({name:c.name,short:c.short||c.name.slice(0,8).toUpperCase(),color:c.color||'#B3A6E8',sub:c.sub||''});
       }
     });
   }
@@ -149,7 +149,100 @@ const WEEK_DAYS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 // Sex: manhã 1h45 | Sáb: 3h | Dom: 2h (a revisão semanal de 30 min é planejamento e não entra na conta)
 const DAY_PLAN_H = {0:2, 1:2.75, 2:3.25, 3:2.25, 4:3.25, 5:1.75, 6:3};
 const WEEKLY_TARGET_H = Object.values(DAY_PLAN_H).reduce((a,b)=>a+b,0);
-function dayTarget(iso){return DAY_PLAN_H[new Date(iso+'T12:00:00').getDay()]||0}
+// Início da trilha e recesso sem estudo (dias úteis de 23/12 a 01/01 e o domingo 27/12)
+const TRILHA_INICIO='2026-11-17';
+const RECESSO=['2026-12-23','2026-12-24','2026-12-25','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01'];
+// Mapa de calor do início da trilha até a prova: uma coluna por semana, de segunda a domingo
+function buildTrailHeat(byDate,today){
+  const first=S.sessions.reduce((m,x)=>!m||x.date<m?x.date:m,'');
+  let startISO=TRILHA_INICIO<today?TRILHA_INICIO:today;
+  if(first&&first<startISO)startISO=first;
+  const start=new Date(startISO+'T12:00:00');start.setDate(start.getDate()-((start.getDay()+6)%7));
+  const endISO=S.examDate&&S.examDate>today?S.examDate:localISO(new Date(Date.now()+84*864e5));
+  const end=new Date(endISO+'T12:00:00');end.setDate(end.getDate()+(6-((end.getDay()+6)%7)));
+  const weeks=[];let lastM=-1;
+  for(const d=new Date(start);d<=end;){
+    const days=[];let label='';
+    for(let i=0;i<7;i++){
+      const iso=localISO(d);const h=(byDate[iso]||[]).reduce((a,x)=>a+x.hours,0);const tg=dayTarget(iso);
+      if(i===0&&d.getMonth()!==lastM){label=MONTHS[d.getMonth()];lastM=d.getMonth();}
+      let kind;
+      if(iso===S.examDate)kind='exam';
+      else if(h>0)kind=(tg>0&&h>=tg)?'h3':(tg>0&&h>=tg*0.5)?'h2':'h1';
+      else if(RECESSO.includes(iso))kind='rec';
+      else if(iso>today)kind='fut';
+      else if(tg===0)kind='rest';
+      else kind='zero';
+      days.push({iso,h,kind,isToday:iso===today});
+      d.setDate(d.getDate()+1);
+    }
+    weeks.push({label,days});
+  }
+  return weeks;
+}
+const HEAT_STYLE={zero:'background:#2A221D;border:1px solid #3A322B',rest:'background:#1B1714;border:1px solid #2B251F',fut:'background:#15110F;border:1px solid #231E1A',h1:'background:#5A3020',h2:'background:#B5552A',h3:'background:#FF7A3D',rec:'background:repeating-linear-gradient(45deg,#1B1714 0 3px,#2B251F 3px 6px);border:1px solid #2B251F',exam:'background:#F3EDE7'};
+// Desenhos do jardim: pés de café (semana) e tangerineiras (disciplinas e conquistas).
+// Funções puras que devolvem SVG em texto; sem dependências.
+function coffeeSVG(stage,w){
+  w=w||46;const h=Math.round(w*66/48);
+  const leafPair=(x,y,len,ang,col)=>`<path d="M${x} ${y}q${-len*0.55} ${-len*0.35} ${-len} ${len*0.05}q${len*0.5} ${len*0.32} ${len} ${-len*0.05}z" fill="${col}" transform="rotate(${ang} ${x} ${y})"/><path d="M${x} ${y}q${len*0.55} ${-len*0.35} ${len} ${len*0.05}q${-len*0.5} ${len*0.32} ${-len} ${-len*0.05}z" fill="${col}" transform="rotate(${-ang} ${x} ${y})"/>`;
+  let g='';
+  if(stage==='seed')g=`<ellipse cx="24" cy="61" rx="6" ry="4" fill="#6B4A35"/><path d="M19.5 61q4.5 -2 9 0" stroke="#3A2618" stroke-width="1.2" fill="none"/>`;
+  else if(stage==='rest')g=`<rect x="17" y="62" width="14" height="2" rx="1" fill="#3A322B"/>`;
+  else if(stage==='sprout')g=`<path d="M24 66V48" stroke="#5E9B6A" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="18.5" cy="46" rx="6" ry="3.6" fill="#6FB07C" transform="rotate(-18 18.5 46)"/><ellipse cx="29.5" cy="46" rx="6" ry="3.6" fill="#6FB07C" transform="rotate(18 29.5 46)"/>`;
+  else if(stage==='sapling')g=`<path d="M24 66V30" stroke="#5E8A5F" stroke-width="2.4" stroke-linecap="round"/>${leafPair(24,58,12,8,'#3F8455')}${leafPair(24,46,11,12,'#4A9461')}${leafPair(24,35,9,16,'#5AA36F')}`;
+  else{ // plant e harvest: arbusto de galhos arqueados, folhas largas e brilhantes, cerejas nas axilas
+    g=`<path d="M24 66V10" stroke="#6E5A45" stroke-width="2.6" stroke-linecap="round"/>`;
+    const tiers=[[54,20,9],[43,18,8],[32,15,7],[22,11,5]];
+    const leaf=(x,y,a,rx,col)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*0.46}" fill="${col}" transform="rotate(${a} ${x} ${y})"/><path d="M${x-rx*0.8} ${y}h${rx*1.6}" stroke="#24563A" stroke-width=".5" transform="rotate(${a} ${x} ${y})"/>`;
+    tiers.forEach(([y,len,dr],i)=>{
+      [-1,1].forEach(sd=>{
+        const ex=24+sd*len,ey=y+dr;
+        g+=`<path d="M24 ${y}Q${24+sd*len*0.55} ${y-3} ${ex} ${ey}" stroke="#6E5A45" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+        [[0.38,-4],[0.68,-2],[0.98,0]].forEach(([t,off],k)=>{
+          const bx=24+sd*len*t,by=y-3*2*t*(1-t)+dr*t*t;
+          const ang=sd*(25+t*30);
+          g+=leaf(bx+sd*2.2,by+2.6,ang,4.2+(i<2?0.6:0),(k+i)%2?'#2F6B45':'#3F8455');
+          if(stage==='harvest'&&k<2&&i<3){g+=`<circle cx="${bx}" cy="${by+1.2}" r="1.6" fill="#C8423B"/><circle cx="${bx+sd*1.9}" cy="${by+1.9}" r="1.5" fill="#A8322E"/><circle cx="${bx-sd*0.6}" cy="${by+2.9}" r="1.4" fill="#D35A3E"/>`;}
+        });
+      });
+    });
+    g+=leaf(21,12,-55,4,'#4A9461')+leaf(27,12,55,4,'#4A9461')+`<ellipse cx="24" cy="8.5" rx="2.4" ry="4" fill="#5AA36F"/>`;
+  }
+  return `<svg aria-hidden="true" width="${w}" height="${h}" viewBox="0 0 48 66">${g}</svg>`;
+}
+
+// Tangerineira: size 0 a 4 (semente, broto, muda, jovem, adulta); flowers 0, 1 (botões) ou 2 (abertas);
+// fruits = tangerinas; rare = flores douradas; thirsty = revisão pendente.
+function tangerineSVG(o,w){
+  const size=o.size||0,flowers=o.flowers||0,fruits=Math.min(o.fruits||0,12),rare=Math.min(o.rare||0,6),thirsty=!!o.thirsty;
+  w=w||84;const h=Math.round(w*110/100);
+  const L1=thirsty?'#8E8C57':'#3E7B4C',L2=thirsty?'#A29E63':'#4F9160',L3=thirsty?'#B5AF70':'#63A572';
+  let g='';
+  if(size===0)g=`<ellipse cx="50" cy="104.5" rx="4.2" ry="3" fill="#D8C39E"/><path d="M47.5 104.5q2.5 -1.6 5 0" stroke="#A68A62" stroke-width=".9" fill="none"/>`;
+  else if(size===1){const dr=thirsty?16:-6;g=`<path d="M50 108V90" stroke="#6E8F55" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="44" cy="${thirsty?92:88}" rx="6.5" ry="3.4" fill="${L3}" transform="rotate(${-dr-14} 44 90)"/><ellipse cx="56" cy="${thirsty?92:88}" rx="6.5" ry="3.4" fill="${L3}" transform="rotate(${dr+14} 56 90)"/>`;}
+  else if(size===2){const t=thirsty?22:0;g=`<path d="M50 108V72" stroke="#7A6248" stroke-width="2.6" stroke-linecap="round"/>`;
+    [[96,-28],[88,28],[80,-24],[74,22]].forEach(([y,a],i)=>{g+=`<ellipse cx="${50+(a<0?-7:7)}" cy="${y}" rx="8" ry="3.6" fill="${i%2?L2:L1}" transform="rotate(${a+(a<0?-t:t)} 50 ${y})"/>`;});
+    g+=`<ellipse cx="50" cy="70" rx="4" ry="6" fill="${L3}"/>`;
+    if(flowers>=1)g+=`<circle cx="45" cy="66" r="2" fill="#EDE3D1"/><circle cx="55.5" cy="64" r="2" fill="#EDE3D1"/>${flowers===2?'<circle cx="50" cy="61" r="2.2" fill="#FFF8EE"/>':''}`;}
+  else{
+    const big=size===4,cy=big?46:58,R=big?30:22,trunkTop=cy+R*0.55;
+    g=`<path d="M50 108V${trunkTop}" stroke="#7A5C44" stroke-width="${big?6:4.5}" stroke-linecap="round"/><path d="M50 ${trunkTop+8}l-${big?10:7} -${big?9:6}M50 ${trunkTop+4}l${big?9:6} -${big?8:5}" stroke="#7A5C44" stroke-width="${big?3:2.4}" stroke-linecap="round"/>`;
+    const blobs=[[0,0,1],[-0.55,0.25,0.62],[0.55,0.25,0.62],[-0.3,-0.45,0.6],[0.32,-0.42,0.58],[0,0.45,0.6]];
+    blobs.forEach(([dx,dy,k],i)=>{g+=`<circle cx="${50+dx*R}" cy="${cy+dy*R}" r="${R*k}" fill="${[L1,L2,L2,L3,L3,L1][i]}"/>`;});
+    const spots=[[-0.5,-0.2],[0.45,-0.3],[0.05,-0.62],[-0.25,0.35],[0.5,0.3],[-0.7,0.15],[0.2,0.1],[0.72,0],[-0.05,0.6],[-0.45,-0.55],[0.3,0.62],[0.62,-0.5]];
+    if(flowers===1)spots.slice(0,big?7:5).forEach(([x,y])=>{g+=`<circle cx="${50+x*R}" cy="${cy+y*R}" r="1.7" fill="#EDE3D1"/>`;});
+    if(flowers===2)spots.slice(0,big?8:6).forEach(([x,y])=>{const fx=50+x*R,fy=cy+y*R;g+=[0,72,144,216,288].map(a=>`<ellipse cx="${fx}" cy="${fy-2.2}" rx="1.4" ry="2.3" fill="#FFF8EE" transform="rotate(${a} ${fx} ${fy})"/>`).join('')+`<circle cx="${fx}" cy="${fy}" r="1" fill="#F0C65A"/>`;});
+    const fspots=[[-0.35,0.15],[0.4,0.05],[0.1,0.42],[-0.6,-0.1],[0.65,0.4],[-0.15,-0.3],[0.25,-0.5],[-0.45,0.55],[0.55,-0.2],[-0.75,0.35],[0,0.1],[0.8,0.15]];
+    fspots.slice(0,fruits).forEach(([x,y])=>{const fx=50+x*R,fy=cy+y*R;g+=`<circle cx="${fx}" cy="${fy}" r="${big?4.2:3.6}" fill="#FF8A3D"/><circle cx="${fx-1.2}" cy="${fy-1.3}" r="1" fill="#FFB27D"/><path d="M${fx} ${fy-3.6}l2 -2" stroke="#2F6B45" stroke-width="1.4" stroke-linecap="round"/>`;});
+    const rspots=[[0,-0.85],[-0.62,-0.62],[0.62,-0.62],[-0.88,0],[0.88,0],[0,0.88]];
+    rspots.slice(0,rare).forEach(([x,y])=>{const fx=50+x*R,fy=cy+y*R;g+=[0,72,144,216,288].map(a=>`<ellipse cx="${fx}" cy="${fy-2.8}" rx="1.8" ry="2.9" fill="#F5C451" transform="rotate(${a} ${fx} ${fy})"/>`).join('')+`<circle cx="${fx}" cy="${fy}" r="1.3" fill="#C8423B"/>`;});
+  }
+  if(thirsty)g+=`<path d="M86 8c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="#7AB6E0"/><path d="M83.5 20.5a3 3 0 0 0 2.5 2.4" stroke="#DDEFFA" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+  return `<svg aria-hidden="true" width="${w}" height="${h}" viewBox="0 0 100 110"><path d="M8 108.5h84" stroke="#3A322B" stroke-width="2" stroke-linecap="round"/>${g}</svg>`;
+}
+
+function dayTarget(iso){if(RECESSO.includes(iso)||iso<TRILHA_INICIO)return 0;return DAY_PLAN_H[new Date(iso+'T12:00:00').getDay()]||0}
 function fmtH(h){return String(+h.toFixed(1)).replace('.',',')}
 const PHRASES = [
   'Mantenha o plano. Você sabia que não seria fácil.',
@@ -218,20 +311,20 @@ function confSim(cf,q){if(!cf||!(q>0))return null;return{
 function liqRate(q,c,b){q=+q||0;c=+c||0;b=+b||0;if(q<=0)return null;const err=Math.max(0,q-c-b);return (c-err)/q;}
 function liqLabel(v){return v==null?'—':(v<0?'-':'')+Math.abs(Math.round(v*100))+'%';}
 function wrongOf(x){return Math.max(0,(x.questions||0)-(x.correct||0)-(x.blank||0));}
-function discMeta(name){return getDiscs().find(d=>d.name===name)||{color:'#B080A0',short:'?',sub:''}}
+function discMeta(name){return getDiscs().find(d=>d.name===name)||{color:'#B3A79C',short:'?',sub:''}}
 function statusFor(acc,hasData){
-  if(!hasData)return{color:'#9377A4',label:'Não iniciado'};
-  if(acc>0.70)return{color:'#39FF7A',label:'Consolidada'};
-  if(acc>=0.40)return{color:'#FFB400',label:'Atenção'};
-  return{color:'#FF0044',label:'Lacuna crítica'};
+  if(!hasData)return{color:'#857A70',label:'Não iniciado'};
+  if(acc>0.70)return{color:'#7BC8A4',label:'Consolidada'};
+  if(acc>=0.40)return{color:'#EBC55F',label:'Atenção'};
+  return{color:'#EF5A57',label:'Lacuna crítica'};
 }
 function heatCell(hours,max){
-  if(hours<=0)return{bg:'#10071A',border:'rgba(255,255,255,.08)',glow:'none'};
+  if(hours<=0)return{bg:'#231E1A',border:'rgba(243,237,231,.08)',glow:'none'};
   const t=Math.min(1,hours/Math.max(max,1));
-  if(t<0.25)return{bg:'#3A0820',border:'rgba(255,255,255,.08)',glow:'0 0 4px rgba(255,255,255,.08)'};
-  if(t<0.55)return{bg:'#7A0030',border:'rgba(255,0,68,0.45)',glow:'0 0 7px rgba(255,0,68,0.35)'};
-  if(t<0.80)return{bg:'#C8003C',border:'#FF0044',glow:'0 0 10px rgba(255,0,68,0.55)'};
-  return{bg:'#FF0044',border:'#FF6688',glow:'0 0 14px rgba(255,0,68,0.85),inset 0 0 6px rgba(255,180,200,0.3)'};
+  if(t<0.25)return{bg:'#4A2A1C',border:'rgba(243,237,231,.08)',glow:'none'};
+  if(t<0.55)return{bg:'#7E3F22',border:'rgba(255,122,61,0.45)',glow:'none'};
+  if(t<0.80)return{bg:'#C25A2C',border:'#FF7A3D',glow:'none'};
+  return{bg:'#FF7A3D',border:'#FFA273',glow:'none'};
 }
 function daysToExam(){
   if(!S.examDate)return null;
@@ -449,6 +542,12 @@ function computed(){
   const weekSessions=sessions.filter(s=>weekDates.includes(s.date));
   const weekHours=+weekSessions.reduce((a,x)=>a+x.hours,0).toFixed(1);
   const weekDaysStudied=new Set(weekSessions.map(s=>s.date)).size;
+  const wq=weekSessions.reduce((a,x)=>a+x.questions,0),wc=weekSessions.reduce((a,x)=>a+x.correct,0),wb=weekSessions.reduce((a,x)=>a+(x.blank||0),0);
+  const wcf=weekSessions.filter(x=>x.conf);
+  const wcc=wcf.reduce((a,x)=>a+(x.conf.cc||0),0),wce=wcf.reduce((a,x)=>a+(x.conf.ce||0),0);
+  const weekStats={wq,wc,wb,wErr:Math.max(0,wq-wc-wb),liq:liqRate(wq,wc,wb),wcc,wce,cert:(wcc+wce)>0?wcc/(wcc+wce):null};
+  const trailHeat=buildTrailHeat(byDate,today);
+  const weekTarget=+weekDates.reduce((a,d)=>a+dayTarget(d),0).toFixed(2);
   const weekDaysDots=weekDates.map(d=>{
     const h=(byDate[d]||[]).reduce((a,x)=>a+x.hours,0);
     const isToday=d===today;
@@ -475,7 +574,10 @@ function computed(){
     const xw=wrongOf(x);
     const age=ageInDays(x.date);
     const stg=SR_STAGES.find(t=>age>=t.min&&age<=t.max);
-    if(stg)spaced.push({...x,stage:stg.tag,dc:discMeta(x.discipline).color,errRate:Math.round((xw/x.questions)*100)});
+    if(!stg)continue;
+    const due=localISO(new Date(new Date(x.date+'T12:00:00').getTime()+stg.min*864e5));
+    const watered=sessions.some(y=>y.id!==x.id&&y.discipline===x.discipline&&y.block==='Revisão'&&y.date>=due);
+    spaced.push({...x,stage:stg.tag,watered,dc:discMeta(x.discipline).color,errRate:Math.round((xw/x.questions)*100)});
   }
   spaced.sort((a,b)=>SR_STAGES.findIndex(t=>t.tag===a.stage)-SR_STAGES.findIndex(t=>t.tag===b.stage)||b.errRate-a.errRate);
 
@@ -486,7 +588,8 @@ function computed(){
     const tc=ds.reduce((a,x)=>a+x.correct,0);
     const tb=ds.reduce((a,x)=>a+(x.blank||0),0);
     const acc=tq>0?tc/tq:0;
-    const st=statusFor(acc,tq>0);
+    const lq=liqRate(tq,tc,tb);
+    const st=statusFor(lq==null?0:lq,tq>0);
     return{...d,tq,tc,acc,st,accLabel:tq>0?Math.round(acc*100)+'%':'—',liq:liqLabel(liqRate(tq,tc,tb)),barW:tq>0?Math.max(2,acc*100)+'%':'2%'};
   });
 
@@ -542,7 +645,7 @@ function computed(){
     return{date,hrs,day:date.slice(8)};
   });
   const maxD=Math.max(0.5,...last14.map(x=>x.hrs));
-  const daily14=last14.map(x=>({...x,h:x.hrs>0?Math.max(3,(x.hrs/maxD)*100)+'%':'3%',color:(x.hrs>0&&x.hrs>=dayTarget(x.date))?'#39FF7A':x.hrs>0?'#FF0044':'rgba(255,255,255,.08)',glow:x.hrs>0?'0 0 12px rgba(255,0,68,.55)':'none',label:x.hrs>0?x.hrs.toFixed(1):''}));
+  const daily14=last14.map(x=>({...x,h:x.hrs>0?Math.max(3,(x.hrs/maxD)*100)+'%':'3%',color:(x.hrs>0&&x.hrs>=dayTarget(x.date))?'#7BC8A4':x.hrs>0?'#FF7A3D':'rgba(243,237,231,.08)',glow:'none',label:x.hrs>0?x.hrs.toFixed(1):''}));
 
   const errMap={};
   for(const x of evSessions){const ec=errCountsOf(x);for(const t in ec)errMap[t]=(errMap[t]||0)+ec[t];}
@@ -628,7 +731,7 @@ function computed(){
     const tb = ds.reduce((a,x) => a+(x.blank||0), 0);
     const acc = tq > 0 ? tc/tq : null;
     const liq = liqRate(tq, tc, tb);
-    const st = statusFor(acc||0, tq > 0);
+    const st = statusFor(liq==null?0:liq, tq > 0);
     const th = ds.reduce((a,x) => a+x.hours, 0);
     return { name: d.name, short: d.short || d.name.slice(0,8), color: d.color, acc, liq, accLabel: tq > 0 ? Math.round(acc*100)+'%' : '—', liqLabel: liqLabel(liq), st, tq, th: +th.toFixed(1) };
   }).sort((a,b) => {
@@ -639,20 +742,35 @@ function computed(){
     return a.liq - b.liq;
   });
 
-  return{streak,studyDays,totalHours,xp,level,xpInLevel,heatmap,avgH,spaced,srDate,skillMap,hist,discBars,daily14,errBars,maxErr,fpct,fpctSt,fcOverflow,fbOverflow,fliq,canSave,saveHint,fh,fq:isNaN(fq)?'':fq,fc:isNaN(fc)?'':fc,weekHours,weekDaysStudied,weekDaysDots,evRangeLabel,trend,forecast,priority,confStrat};
+  const thirstyBy={};
+  for(const x of spaced)if(!x.watered)thirstyBy[x.discipline]=thirstyBy[x.discipline]||x.stage;
+  const orchard=getDiscs().map(d=>{
+    const ds=sessions.filter(x=>x.discipline===d.name);
+    const th=ds.reduce((a,x)=>a+x.hours,0),tq=ds.reduce((a,x)=>a+x.questions,0),tc=ds.reduce((a,x)=>a+x.correct,0),tb=ds.reduce((a,x)=>a+(x.blank||0),0);
+    const liq=liqRate(tq,tc,tb);
+    const size=th<=0?0:th<1?1:th<4?2:th<10?3:4;
+    const flowers=liq==null?0:liq>=0.7?2:liq>=0.4?1:0;
+    return{name:d.name,color:d.color,th,tq,liq,size,flowers,thirsty:thirstyBy[d.name]||'',st:statusFor(liq==null?0:liq,tq>0)};
+  });
+  const discSec=(typeof TRILHA!=='undefined')?TRILHA.find(x=>x.key==='disc'):null;
+  const discDone=discSec?trailItems(discSec).map(i=>S.trail[i.id]).filter(t=>t&&t.d):[];
+  const discGood=discDone.filter(t=>t.n!==''&&t.n!=null&&+String(t.n).replace(',','.')>=6).length;
+  const simCount=sessions.filter(x=>x.block==='Simulado').length;
+  const conquest={done:discDone.length,good:discGood,sims:simCount,size:discDone.length===0&&simCount===0?0:discDone.length<2?1:discDone.length<4?2:discDone.length<8?3:4};
+  return{streak,studyDays,totalHours,xp,level,xpInLevel,heatmap,avgH,spaced,srDate,skillMap,hist,discBars,daily14,errBars,maxErr,fpct,fpctSt,fcOverflow,fbOverflow,fliq,canSave,saveHint,fh,fq:isNaN(fq)?'':fq,fc:isNaN(fc)?'':fc,weekHours,weekDaysStudied,weekDaysDots,evRangeLabel,trend,forecast,priority,confStrat,weekStats,trailHeat,orchard,conquest,weekTarget};
 }
 
 // ─── VISUAL HELPERS ───────────────────────────────────────────────────────────
 function navStyle(active){
-  if(active)return`border:1px solid #FF0044;background:rgba(255,255,255,.08);color:#FFE6EE;`;
-  return`border:1px solid transparent;background:transparent;color:#A98FB8;`;
+  if(active)return`border:1px solid #FF7A3D;background:rgba(243,237,231,.08);color:#F3EDE7;`;
+  return`border:1px solid transparent;background:transparent;color:#B3A79C;`;
 }
-function card(s=''){return`position:relative;border:1px solid rgba(255,255,255,.08);background:rgba(15,6,23,0.7);padding:22px;${s}`}
-function lbl(t,req=false){return`<div style="font-size:13px;font-weight:600;color:#E8DBF0;margin-bottom:8px">${t}${req?' <span style="color:#FF3366" aria-label="obrigatório">*</span>':''}</div>`}
+function card(s=''){return`position:relative;border:1px solid #2B251F;background:#1B1714;border-radius:12px;padding:22px;${s}`}
+function lbl(t,req=false){return`<div style="font-size:13px;font-weight:600;color:#F3EDE7;margin-bottom:8px">${t}${req?' <span style="color:#FF7A3D" aria-label="obrigatório">*</span>':''}</div>`}
 function sectionTag(t,asTitle=false){
   if(!asTitle)return'';
   const x=String(t).replace(/^\/\/\s*/,'');
-  return`<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#FFE6EE;margin-bottom:8px">${x.charAt(0).toUpperCase()+x.slice(1)}</h2>`;
+  return`<h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:16px;color:#F3EDE7;margin-bottom:8px">${x.charAt(0).toUpperCase()+x.slice(1)}</h2>`;
 }
 
 // ─── BUILDERS ─────────────────────────────────────────────────────────────────
@@ -660,22 +778,22 @@ function buildHeader(){
   const v=S.view;
   const dtx=daysToExam();
   const examStr=dtx!==null?`${dtx} dias para a prova`:'Definir data da prova';
-  const examColor=dtx!==null?'#FF0044':'#B080A0';
+  const examColor=dtx!==null?'#FF7A3D':'#B3A79C';
   return`<header style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:24px;flex-wrap:wrap">
   <div style="display:flex;align-items:center;gap:14px">
-    <div style="width:42px;height:42px;border:1.5px solid #FF0044;display:flex;align-items:center;justify-content:center;">
-      <span style="font-family:'Inter',system-ui,sans-serif;font-weight:700;color:#FF0044;font-size:14px;">ST</span>
+    <div style="width:42px;height:42px;border:1.5px solid #FF7A3D;display:flex;align-items:center;justify-content:center;">
+      <span style="font-family:'Inter',system-ui,sans-serif;font-weight:700;color:#FF7A3D;font-size:14px;">ST</span>
     </div>
     <div>
-      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:.04em;;color:#FFE6EE;">Study Tracker <span style="font-size:11px;color:#A994B5;letter-spacing:.1em">v3</span></div>
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;letter-spacing:.04em;;margin-top:2px">${e(S.examName||'Concurso')}</div>
+      <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:.04em;;color:#F3EDE7;">Study Tracker <span style="font-size:11px;color:#B3A79C;letter-spacing:.1em">v3</span></div>
+      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.04em;;margin-top:2px">${e(S.examName||'Concurso')}</div>
     </div>
   </div>
-  <nav class="main-nav" style="display:flex;gap:6px;padding:5px;border:1px solid rgba(255,255,255,.08);background:rgba(15,6,23,.65)">
+  <nav class="main-nav" style="display:flex;gap:6px;padding:5px;border:1px solid rgba(243,237,231,.08);background:rgba(27,23,20,.65)">
     ${['dashboard','trilha','session','history','progress'].map((k,i)=>{
       const labels=['Dashboard','Trilha','Nova sessão','Histórico','Evolução'];
       const short=['Painel','Trilha','Sessão','Histórico','Evolução'];
-      return`<button class="nav-btn" onclick="setView('${k}')" ${v===k?'aria-current="page"':''} style="padding:9px 16px;${navStyle(v===k)};font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:11px;letter-spacing:.04em;"><span class="lbl-full">${labels[i]}</span><span class="lbl-short">${short[i]}</span></button>`;
+      return`<button class="nav-btn" onclick="setView('${k}')" ${v===k?'aria-current="page"':''} style="padding:9px 16px;${navStyle(v===k)};font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:11px;letter-spacing:.04em;"><span class="lbl-full">${labels[i]}</span><span class="lbl-short">${short[i]}</span></button>`;
     }).join('')}
   </nav>
   <button class="exam-chip" onclick="setView('setup')" title="Data da prova e configurações" style="padding:8px 12px;background:transparent;border:1px solid ${examColor}66;color:${examColor};font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.08em;white-space:nowrap">${examStr}</button>
@@ -685,65 +803,81 @@ function buildHeader(){
 function buildDashboard(c){
   const today=todayISO();
   const metrics=[
-    {l:'Sequência',val:c.streak,unit:'dias',sub:'folgas planejadas não quebram',color:'#FF0044',bar:Math.min(100,c.streak*4)+'%',note:'ativo'},
-    {l:'Dias de estudo',val:c.studyDays,unit:'',sub:'últimos 35 dias',color:'#B864E8',bar:Math.round(c.studyDays/35*100)+'%',note:c.studyDays+'/35'},
-    {l:'Sessões',val:S.sessions.length,unit:'',sub:'blocos registrados',color:'#FF0044',bar:Math.min(100,S.sessions.length*1.6)+'%',note:'total'},
-    {l:'XP',val:c.xp,unit:'PTS',sub:`${c.totalHours.toFixed(1)}h  LV ${c.level} → ${c.level*100}XP`,color:'#FFB400',bar:c.xpInLevel+'%',note:`LV ${c.level}`}
+    {l:'Sequência',val:c.streak,unit:'dias',sub:'folgas planejadas não quebram',color:'#FF7A3D',bar:Math.min(100,c.streak*4)+'%',note:'ativo'},
+    {l:'Dias de estudo',val:c.studyDays,unit:'',sub:'últimos 35 dias',color:'#FFA273',bar:Math.round(c.studyDays/35*100)+'%',note:c.studyDays+'/35'},
+    {l:'Sessões',val:S.sessions.length,unit:'',sub:'blocos registrados',color:'#FF7A3D',bar:Math.min(100,S.sessions.length*1.6)+'%',note:'total'},
+    {l:'XP',val:c.xp,unit:'PTS',sub:`${c.totalHours.toFixed(1)}h  LV ${c.level} → ${c.level*100}XP`,color:'#EBC55F',bar:c.xpInLevel+'%',note:`LV ${c.level}`}
   ];
   let mh=`<div class="grid-metrics" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px">`;
   metrics.forEach(m=>{
-    mh+=`<div style="border:1px solid rgba(255,255,255,.08);background:rgba(20,6,30,.85);padding:20px;overflow:hidden;position:relative;">
+    mh+=`<div style="border:1px solid rgba(243,237,231,.08);background:rgba(27,23,20,.85);padding:20px;overflow:hidden;position:relative;">
       <div style="display:flex;justify-content:space-between;margin-bottom:12px">
-        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.04em;color:#B080A0;">${m.l}</div>
+        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.04em;color:#B3A79C;">${m.l}</div>
         <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:${m.color};">${m.note}</div>
       </div>
       <div style="display:flex;align-items:baseline;gap:6px">
-        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;color:#FFE6EE;line-height:1;">${m.val}</div>
+        <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:44px;color:#F3EDE7;line-height:1;">${m.val}</div>
         <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:${m.color};">${m.unit}</div>
       </div>
-      <div style="margin-top:14px;height:3px;background:rgba(255,255,255,.08)"><div style="height:100%;width:${m.bar};background:${m.color};"></div></div>
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;margin-top:8px">${m.sub}</div>
+      <div style="margin-top:14px;height:3px;background:rgba(243,237,231,.08)"><div style="height:100%;width:${m.bar};background:${m.color};"></div></div>
+      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;margin-top:8px">${m.sub}</div>
     </div>`;
   });
   mh+='</div>';
 
   // Weekly progress
-  const wPct=Math.min(100,Math.round(c.weekHours/WEEKLY_TARGET_H*100));
-  const wColor=wPct>=100?'#39FF7A':wPct>=60?'#FFB400':'#FF0044';
+  const wPct=c.weekTarget>0?Math.min(100,Math.round(c.weekHours/c.weekTarget*100)):100;
+  const wColor=wPct>=100?'#7BC8A4':wPct>=60?'#EBC55F':'#EF5A57';
   let weekDotHtml='';
   c.weekDaysDots.forEach(d=>{
-    const met=d.h>0&&d.h>=d.target;
+    const met=d.target>0&&d.h>=d.target;
     const rest=d.target===0&&d.h===0;
-    const color=met?'#39FF7A':d.h>0?'#FF0044':rest?'#1E1626':d.isFuture?'#2A1F30':'#3A0820';
-    const glow=met?'0 0 8px #39FF7A':d.h>0?'0 0 6px #FF0044':'none';
-    const border=d.isToday?`2px solid ${met||d.h>0?color:'#FF0044'}`:'none';
-    weekDotHtml+=`<div style="text-align:center">
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:${d.isFuture?'#9377A4':'#B080A0'};margin-bottom:4px">${d.dayLabel}</div>
-      <div style="width:20px;height:20px;border-radius:50%;background:${color};margin:0 auto;border:${border}"></div>
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:${d.isFuture?'#9377A4':'#A994B5'};margin-top:4px">${d.h>0?fmtH(d.h):'—'}<span style="color:#6B5577">/${d.target>0?fmtH(d.target):'folga'}</span></div>
+    const r=d.target>0?d.h/d.target:0;
+    const stage=met?'harvest':(d.h>0&&r>=0.5)?'plant':(d.h>0&&r>=0.25)?'sapling':d.h>0?'sprout':rest?'rest':'seed';
+    const name={harvest:'pé de café com cerejas',plant:'pé de café',sapling:'muda',sprout:'broto',seed:d.isFuture?'a plantar':'sem estudo',rest:'folga'}[stage];
+    weekDotHtml+=`<div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0" title="${d.dayLabel}: ${d.h>0?fmtH(d.h)+'h':'0h'} de ${d.target>0?fmtH(d.target)+'h':'folga'} (${name})">
+      <div style="height:60px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid ${d.isToday?'#FF7A3D':'#3A322B'}">${coffeeSVG(stage,40)}</div>
+      <div style="font-size:12px;font-weight:${d.isToday?'600':'400'};color:${d.isToday?'#F3EDE7':d.isFuture?'#857A70':'#B3A79C'}">${d.dayLabel}</div>
+      <div style="font-size:11px;color:#857A70">${d.h>0?fmtH(d.h):'0'}<span>/${d.target>0?fmtH(d.target):'folga'}</span></div>
     </div>`;
   });
 
-  // Heatmap
-  let hh=`<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">`;
-  c.heatmap.forEach(cell=>{
-    const isToday=cell.date===today;
-    hh+=`<div class="heat-cell" title="${e(cell.label)}" style="aspect-ratio:1;border:1px solid ${cell.border}${isToday?';outline:1px solid #FF0044':''};background:${cell.bg};"><div style="position:absolute;bottom:2px;right:3px;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:rgba(255,255,255,.25)">${cell.day}</div></div>`;
+  // Mapa de calor da trilha até a prova
+  const nW=c.trailHeat.length;
+  let th=`<div style="overflow-x:auto"><div style="display:grid;grid-template-columns:28px repeat(${nW},minmax(10px,1fr));gap:3px;min-width:${28+nW*13}px">`;
+  th+=`<div></div>`+c.trailHeat.map(w=>`<div style="font-size:10px;color:#857A70;white-space:nowrap;overflow:visible;height:14px">${w.label}</div>`).join('');
+  ['Seg','','Qua','','Sex','','Dom'].forEach((lab,i)=>{
+    th+=`<div style="font-size:10px;color:#857A70;display:flex;align-items:center">${lab}</div>`;
+    c.trailHeat.forEach(w=>{const d=w.days[i];th+=`<div title="${fmtShort(d.iso)}${d.h>0?': '+fmtH(d.h)+'h':d.kind==='rec'?': recesso':d.kind==='exam'?': prova':''}" style="aspect-ratio:1;border-radius:3px;box-sizing:border-box;${HEAT_STYLE[d.kind]}${d.isToday?';outline:2px solid #FF7A3D;outline-offset:1px':''}"></div>`;});
   });
-  hh+='</div>';
+  th+='</div></div>';
+  const ws=c.weekStats;
+  const hero=[
+    {l:'Líquido Cebraspe da semana',v:ws.wq>0?liqLabel(ws.liq):'—',sub:ws.wq>0?`${ws.wc} certas · ${ws.wErr} erradas · ${ws.wq} itens`:'nenhum item registrado na semana'},
+    {l:'Horas da semana',v:fmtH(c.weekHours)+' h',sub:c.weekTarget>0?`meta de ${fmtH(c.weekTarget)} h`:'semana de folga',bar:wPct},
+    {l:'Acerto com certeza',v:ws.cert!=null?Math.round(ws.cert*100)+'%':'—',sub:ws.cert!=null?`${ws.wcc} de ${ws.wcc+ws.wce} itens`:'preencha o placar por confiança'},
+    {l:'Sequência',v:c.streak+(c.streak===1?' dia':' dias'),sub:'folgas planejadas não quebram'}
+  ];
+  const heroHtml=`<div class="grid-metrics" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px">${hero.map(m=>`<div style="background:#1B1714;border:1px solid #2B251F;border-radius:12px;padding:16px;min-width:0">
+      <div style="font-size:12px;color:#B3A79C">${m.l}</div>
+      <div style="font-size:32px;font-weight:600;letter-spacing:-.02em;color:#F3EDE7;margin-top:6px;line-height:1.1">${m.v}</div>
+      ${m.bar!=null?`<div style="height:6px;background:#2B251F;border-radius:3px;margin-top:10px;overflow:hidden"><div style="width:${m.bar}%;height:100%;background:#FF7A3D"></div></div>`:''}
+      <div style="font-size:12px;color:#B3A79C;margin-top:6px">${m.sub}</div>
+    </div>`).join('')}</div>`;
+
 
   // Spaced review
   let spacedHtml=c.spaced.length===0
-    ?`<div style="padding:20px;text-align:center;border:1px solid rgba(255,255,255,.08)"><div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5">// nenhum erro pendente neste ciclo</div><div style="font-size:11px;color:#B080A0;margin-top:6px">Nada a revisar nas janelas D+1, D+7 e D+30.</div></div>`
+    ?`<div style="padding:20px;text-align:center;border:1px solid rgba(243,237,231,.08)"><div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">// nenhum erro pendente neste ciclo</div><div style="font-size:11px;color:#B3A79C;margin-top:6px">Nada a revisar nas janelas D+1, D+7 e D+30.</div></div>`
     :'';
   c.spaced.forEach(item=>{
-    spacedHtml+=`<div style="border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.08);padding:12px;border-left:3px solid ${item.dc};margin-bottom:8px">
+    spacedHtml+=`<div style="border:1px solid rgba(243,237,231,.08);background:rgba(243,237,231,.08);padding:12px;border-left:3px solid ${item.dc};margin-bottom:8px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-        <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12px;color:#FFE6EE"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#FFB400;border:1px solid rgba(255,180,0,.4);padding:1px 5px;margin-right:6px">${item.stage}</span>${e(item.discipline)} <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5">${fmtShort(item.date)}</span></span>
-        <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#FF0044">${item.errRate}% erro</span>
+        <span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:12px;color:#F3EDE7"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#EBC55F;border:1px solid rgba(235,197,95,.4);padding:1px 5px;margin-right:6px">${item.stage}</span>${e(item.discipline)} <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">${fmtShort(item.date)}</span></span>
+        <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:${item.watered?'#7BC8A4':'#EF5A57'}">${item.watered?'regada':item.errRate+'% erro'}</span>
       </div>
-      <div style="font-size:12px;color:#A98FB8;line-height:1.5">${e(item.notes)}</div>
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;margin-top:5px">${e(errLabel(item))} — ${e(item.block)}</div>
+      <div style="font-size:12px;color:#B3A79C;line-height:1.5">${e(item.notes)}</div>
+      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;margin-top:5px">${e(errLabel(item))} — ${e(item.block)}</div>
     </div>`;
   });
 
@@ -753,72 +887,85 @@ function buildDashboard(c){
     sh+=`<div style="display:grid;grid-template-columns:210px 1fr 120px 100px;align-items:center;gap:16px">
       <div style="display:flex;align-items:center;gap:10px">
         <div style="width:5px;height:22px;background:${s.color};flex-shrink:0"></div>
-        <div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#FFE6EE">${e(s.name)}</div><div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;letter-spacing:.1em;">${e(s.sub)}</div></div>
+        <div><div style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:13px;color:#F3EDE7">${e(s.name)}</div><div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.1em;">${e(s.sub)}</div></div>
       </div>
-      <div style="position:relative;height:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);overflow:hidden">
+      <div style="position:relative;height:14px;background:rgba(243,237,231,.03);border:1px solid rgba(243,237,231,.06);overflow:hidden">
         <div style="position:absolute;left:0;top:0;bottom:0;width:${s.barW};background:${s.color}88;"></div>
         <div style="position:absolute;inset:0;pointer-events:none;background-image:transparent"></div>
       </div>
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A98FB8"><span style="font-weight:700;font-size:13px;color:${s.st.color};">${s.accLabel}</span><span style="color:#A994B5"> — ${s.tq}q</span>${s.tq>0?`<div style="color:#C7AFCF;margin-top:2px">líq. Cebraspe ${s.liq}</div>`:''}</div>
+      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C"><span style="font-weight:700;font-size:13px;color:${s.st.color};">${s.accLabel}</span><span style="color:#B3A79C"> — ${s.tq}q</span>${s.tq>0?`<div style="color:#DDD3C9;margin-top:2px">líq. Cebraspe ${s.liq}</div>`:''}</div>
       <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.04em;;text-align:right;color:${s.st.color};">${s.st.label}</div>
     </div>`;
   });
 
   return`<div class="view-content">
   <div style="margin-bottom:20px">
-    <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:#FFE6EE">Hoje</h1>
-    <div style="font-size:13px;color:#C1A6BC;margin-top:4px">${fmtLong(today)}<span class="motiv-card"> · ${e(PHRASES[S.phraseIdx])}</span></div>
+    <div style="font-size:13px;color:#B3A79C">${fmtLong(today)}<span class="motiv-card"> · ${e(PHRASES[S.phraseIdx])}</span></div>
+    <h1 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:26px;letter-spacing:-.01em;color:#F3EDE7;margin-top:4px">${(h=>h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')(new Date().getHours())}${S.userName?', '+e(S.userName):''}</h1>
   </div>
+  ${heroHtml}
   ${buildTrailDashCard()}
   <div style="${card('margin-bottom:18px')}">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <div>${sectionTag('// progresso da semana')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#FFE6EE">Semana atual: meta de ${fmtH(WEEKLY_TARGET_H)}h</h2></div>
+      <div>${sectionTag('// progresso da semana')}<h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:16px;color:#F3EDE7">Jardim da semana</h2><div style="font-size:12px;color:#B3A79C;margin-top:4px">Cada dia de estudo planta um pé de café: um quarto da meta vira muda, metade vira pé de café, a meta inteira dá cerejas.</div></div>
       <div style="text-align:right">
-        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:${wColor};">${fmtH(c.weekHours)}h</div>
-        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0">${wPct}% da meta · ${c.weekDaysStudied} ${c.weekDaysStudied===1?'dia':'dias'}</div>
+        <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:22px;color:${wColor};">${fmtH(c.weekHours)}h</div>
+        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">${wPct}% da meta · ${c.weekDaysStudied} ${c.weekDaysStudied===1?'dia':'dias'}</div>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px">${weekDotHtml}</div>
-    <div style="height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden"><div style="height:100%;width:${wPct}%;background:${wColor}60;border-radius:3px;transition:width .6s ease"></div></div>
-    <div style="display:flex;gap:16px;margin-top:8px;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5">
-      <span style="color:#39FF7A">⬤ Meta do dia atingida</span><span style="color:#FF0044">⬤ Abaixo da meta</span><span style="color:#8A4A66">⬤ Sem estudo</span><span style="color:#6B5577">⬤ Folga planejada</span>
+    <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px">${weekDotHtml}</div>
+    <div style="height:5px;background:rgba(243,237,231,.08);border-radius:3px;overflow:hidden"><div style="height:100%;width:${wPct}%;background:${wColor}60;border-radius:3px;transition:width .6s ease"></div></div>
+    <div style="font-size:11px;color:#857A70;margin-top:8px">horas do dia sobre a meta do dia</div>
+  </div>
+  <div style="${card('margin-bottom:18px')}">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+      <h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:16px;color:#F3EDE7">Do início da trilha até a prova</h2>
+      <div style="font-size:12px;color:#B3A79C">um quadrado por dia; a cor mostra quanto da meta do dia foi cumprida</div>
+    </div>
+    ${th}
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:#B3A79C;align-items:center">
+      ${[['zero','dia sem estudo'],['h1','menos da metade da meta'],['h2','metade da meta'],['h3','meta do dia'],['rec','recesso'],['exam','prova']].map(([k,l])=>`<span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;box-sizing:border-box;${HEAT_STYLE[k]}"></span>${l}</span>`).join('')}
+    </div>
+  </div>
+  <div style="${card('margin-bottom:18px')}">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+      <h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:17px;color:#F3EDE7">Pomar das disciplinas</h2>
+      <div style="font-size:12px;color:#B3A79C">porte = horas · flores = líquido Cebraspe · gota = revisão pendente</div>
+    </div>
+    <div style="font-size:12px;color:#B3A79C;margin-bottom:14px">Cada disciplina é uma tangerineira. Botões a partir de 40% de líquido, flores abertas a partir de 70%. Uma revisão pendente deixa a árvore com sede; registrar a sessão no bloco Revisão rega a árvore.</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
+      ${c.orchard.map(o=>`<div style="border:1px solid ${o.thirsty?'rgba(122,182,224,.45)':'#2B251F'};border-radius:10px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0">
+        ${tangerineSVG({size:o.size,flowers:o.flowers,thirsty:!!o.thirsty},96)}
+        <div style="font-size:12px;font-weight:600;color:#F3EDE7;text-align:center;line-height:1.3">${e(o.name)}</div>
+        <div style="font-size:11px;color:#B3A79C;text-align:center">${fmtH(o.th)} h${o.tq>0?' · líq. '+liqLabel(o.liq):''}</div>
+        ${o.thirsty?`<button onclick="regar('${jsq(o.name)}')" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(122,182,224,.6);background:transparent;color:#9CCBEB;font-size:11px">Regar (${o.thirsty})</button>`:`<div style="font-size:11px;color:${o.st.color}">${o.st.label}</div>`}
+      </div>`).join('')}
+      <div style="border:1px solid #3A322B;border-radius:10px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;background:#1F1A16">
+        ${tangerineSVG({size:c.conquest.size,flowers:0,fruits:c.conquest.good,rare:c.conquest.sims},96)}
+        <div style="font-size:12px;font-weight:600;color:#F3EDE7;text-align:center">Conquistas</div>
+        <div style="font-size:11px;color:#B3A79C;text-align:center;line-height:1.4">${c.conquest.good} ${c.conquest.good===1?'tangerina':'tangerinas'} (discursiva nota 6+)<br>${c.conquest.sims} ${c.conquest.sims===1?'flor dourada':'flores douradas'} (simulado)</div>
+      </div>
     </div>
   </div>
   <div style="margin-bottom:18px">
     <div style="${card()}">
-      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;color:#FFE6EE;margin-bottom:4px">Revisão espaçada</h2>
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;margin-bottom:14px">Erros de 1, 7 e 30 dias atrás aguardando reforço</div>
+      <h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:17px;color:#F3EDE7;margin-bottom:4px">Revisão espaçada</h2>
+      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;margin-bottom:14px">Erros de 1, 7 e 30 dias atrás aguardando reforço</div>
       <div style="max-height:220px;overflow-y:auto">${spacedHtml}</div>
     </div>
   </div>
-  <div style="${card()}">
+  <details class="more-stats" style="margin-top:18px">
+    <summary style="cursor:pointer;padding:14px 4px;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:15px;color:#DDD3C9">Mais estatísticas (dias de estudo, sessões, XP e mapa de habilidades)</summary>
+    ${mh}
+  <div style="${card('margin-top:16px')}">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px">
-      <div>${sectionTag('// skill map — disciplinas')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;color:#FFE6EE">Mapa de habilidades</h2></div>
+      <div>${sectionTag('// skill map — disciplinas')}<h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:17px;color:#F3EDE7">Mapa de habilidades</h2></div>
       <div style="display:flex;gap:14px;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.08em">
-        ${[['#39FF7A','Consolidada >70%'],['#FFB400','Atenção 40 a 70%'],['#FF0044','Lacuna crítica <40%'],['#2A1F30','Não iniciado']].map(([c,l])=>`<div style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;background:${c};"></span><span style="color:#A98FB8">${l}</span></div>`).join('')}
+        ${[['#7BC8A4','Consolidada: líquido 70%+'],['#EBC55F','Atenção: 40 a 70%'],['#EF5A57','Lacuna crítica: menos de 40%'],['#3A322B','Não iniciado']].map(([c,l])=>`<div style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;background:${c};"></span><span style="color:#B3A79C">${l}</span></div>`).join('')}
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:13px">${sh}</div>
   </div>
-  <details class="more-stats" style="margin-top:18px">
-    <summary style="cursor:pointer;padding:14px 4px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;color:#C7AFCF">Mais estatísticas (sequência, dias de estudo, XP e mapa de calor)</summary>
-    ${mh}
-    <div style="${card()}">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
-        <div>${sectionTag('// activity log')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;color:#FFE6EE">Heatmap — 35 dias</h2></div>
-        <div style="display:flex;gap:6px;align-items:center">
-          <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5">−</span>
-          ${['#1A0A22','#3A0820','#7A0030','#C8003C','#FF0044'].map(bg=>`<div style="width:11px;height:11px;background:${bg}"></div>`).join('')}
-          <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5">+</span>
-        </div>
-      </div>
-      ${hh}
-      <div style="display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0">
-        <span>${fmtShort(c.heatmap[0]?.date)}</span>
-        <span style="color:#FF0044;">média ${c.avgH}h/dia ativo</span>
-        <span>HOJE</span>
-      </div>
-    </div>
   </details>
 </div>`;
 }
@@ -826,8 +973,8 @@ function buildDashboard(c){
 function buildSession(c){
   const f=S.form;
   const isEdit=S.editId!==null;
-  const pctColor=c.fpct!=null?c.fpctSt.color:'#A994B5';
-  const pctBorder=c.fpct!=null?c.fpctSt.color:'rgba(255,255,255,.08)';
+  const pctColor=c.fpct!=null?c.fpctSt.color:'#B3A79C';
+  const pctBorder=c.fpct!=null?c.fpctSt.color:'rgba(243,237,231,.08)';
   const previewColor=discMeta(f.discipline).color;
 
   const isOther=!isStdBlock(f.block);
@@ -835,16 +982,16 @@ function buildSession(c){
     const active=b==='Outros'?isOther:f.block===b;
     const meta=BLOCK_META[b];
     return`<div style="flex:1;min-width:0;${b==='Outros'?'grid-column:1/-1':''}">
-      <button class="chip-btn" onclick="setForm('block','${jsq(b)}')" title="${e(meta.hint)}" style="width:100%;padding:10px 6px;background:${active?'rgba(255,255,255,.08)':'transparent'};border:1px solid ${active?'#FF0044':'rgba(255,255,255,.08)'};color:${active?'#FFE6EE':'#A98FB8'};font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:10px;letter-spacing:.1em;;${active?'':''}">
+      <button class="chip-btn" onclick="setForm('block','${jsq(b)}')" title="${e(meta.hint)}" style="width:100%;padding:10px 6px;background:${active?'rgba(243,237,231,.08)':'transparent'};border:1px solid ${active?'#FF7A3D':'rgba(243,237,231,.08)'};color:${active?'#F3EDE7':'#B3A79C'};font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:10px;letter-spacing:.1em;;${active?'':''}">
         <div>${b}</div>
-        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;font-weight:400;color:${active?'#FF8899':'#A994B5'};margin-top:3px;letter-spacing:.06em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${meta.sub}</div>
+        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;font-weight:400;color:${active?'#FFA273':'#B3A79C'};margin-top:3px;letter-spacing:.06em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${meta.sub}</div>
       </button>
     </div>`;
   }).join('');
 
   let discChips=getDiscs().map(d=>{
     const active=f.discipline===d.name;
-    return`<button class="chip-btn" onclick="setForm('discipline','${jsq(d.name)}')" style="padding:10px 8px;background:${active?'rgba(255,255,255,.08)':'rgba(6,0,15,.4)'};border:1px solid ${active?d.color:'rgba(255,255,255,.05)'};color:${active?'#FFE6EE':'#A98FB8'};font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:11px;letter-spacing:.03em;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;${active?``:''}"><span style="width:6px;height:6px;flex-shrink:0;background:${d.color};"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(d.name)}</span></button>`;
+    return`<button class="chip-btn" onclick="setForm('discipline','${jsq(d.name)}')" style="padding:10px 8px;background:${active?'rgba(243,237,231,.08)':'rgba(18,15,13,.4)'};border:1px solid ${active?d.color:'rgba(243,237,231,.05)'};color:${active?'#F3EDE7':'#B3A79C'};font-family:'Inter',system-ui,sans-serif;font-weight:500;font-size:11px;letter-spacing:.03em;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;${active?``:''}"><span style="width:6px;height:6px;flex-shrink:0;background:${d.color};"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(d.name)}</span></button>`;
   }).join('');
 
   const fh=parseFloat(f.hours);
@@ -856,8 +1003,8 @@ function buildSession(c){
 
   return`<div class="view-content">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px">
-    <div>${sectionTag(isEdit?'// editando sessão':'// novo registro')}<h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:#FFE6EE">${isEdit?'Editar sessão':'Registrar sessão de estudo'}</h1><div style="font-size:13px;color:#B080A0;margin-top:5px">Campos com * são obrigatórios</div></div>
-    ${isEdit?`<button onclick="cancelEdit()" style="padding:10px 18px;background:transparent;border:1px solid rgba(180,140,200,.25);color:#A98FB8;font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.04em;">✕ Cancelar edição</button>`:''}
+    <div>${sectionTag(isEdit?'// editando sessão':'// novo registro')}<h1 style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:26px;color:#F3EDE7">${isEdit?'Editar sessão':'Registrar sessão de estudo'}</h1><div style="font-size:13px;color:#B3A79C;margin-top:5px">Campos com * são obrigatórios</div></div>
+    ${isEdit?`<button onclick="cancelEdit()" style="padding:10px 18px;background:transparent;border:1px solid rgba(179,167,156,.25);color:#B3A79C;font-family:'Inter',system-ui,sans-serif;font-size:12px;letter-spacing:.04em;">✕ Cancelar edição</button>`:''}
   </div>
   <div style="max-width:820px">
     <div style="${card('padding:26px')}">
@@ -886,81 +1033,81 @@ function buildSession(c){
             const hasQ=!isNaN(fq)&&fq>0;
             const allCorrect=hasQ&&!isNaN(fc)&&fc+fbb>=fq;
             if(!hasQ){
-              return `<div style="padding:11px 12px;border:1px solid rgba(255,255,255,.08);color:#A994B5;font-size:12px;font-style:italic">Disponível quando houver questões resolvidas</div>`;
+              return `<div style="padding:11px 12px;border:1px solid rgba(243,237,231,.08);color:#B3A79C;font-size:12px;font-style:italic">Disponível quando houver questões resolvidas</div>`;
             }
             if(allCorrect){
-              return `<div style="padding:11px 12px;border:1px solid rgba(57,255,122,0.3);background:rgba(57,255,122,0.06);color:#39FF7A;font-size:12px">✓ Sem erros — bloco perfeito</div>`;
+              return `<div style="padding:11px 12px;border:1px solid rgba(123,200,164,0.3);background:rgba(123,200,164,0.06);color:#7BC8A4;font-size:12px">✓ Sem erros — bloco perfeito</div>`;
             }
-            return `<div style="padding:11px 12px;border:1px solid rgba(255,255,255,.08);color:#C7AFCF;font-size:12px">Classifique as erradas em <b style="color:#FFE6EE">Erros por tipo</b>, abaixo do placar</div>`;
+            return `<div style="padding:11px 12px;border:1px solid rgba(243,237,231,.08);color:#DDD3C9;font-size:12px">Classifique as erradas em <b style="color:#F3EDE7">Erros por tipo</b>, abaixo do placar</div>`;
           })()}
         </div>
-        <div style="grid-column:1/-1;border:1px solid ${pctBorder};background:rgba(6,0,15,.6);padding:18px;">
+        <div style="grid-column:1/-1;border:1px solid ${pctBorder};background:rgba(18,15,13,.6);padding:18px;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
             ${lbl('Contador de Questões')}
-            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;letter-spacing:.04em">Opcional; o acerto é calculado sozinho</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.04em">Opcional; o acerto é calculado sozinho</div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start;margin-bottom:12px">
             <div>
-              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;letter-spacing:.04em;margin-bottom:6px">Total</div>
-              <input type="number" min="0" placeholder="0" value="${e(f.questions)}" data-field="questions" oninput="setFormSilent('questions',this.value);updatePctDisplay()" onchange="render()" style="width:100%;padding:14px 12px;text-align:center;font-weight:700;font-size:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)">
+              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.04em;margin-bottom:6px">Total</div>
+              <input type="number" min="0" placeholder="0" value="${e(f.questions)}" data-field="questions" oninput="setFormSilent('questions',this.value);updatePctDisplay()" onchange="render()" style="width:100%;padding:14px 12px;text-align:center;font-weight:700;font-size:22px;background:rgba(243,237,231,.08);border:1px solid rgba(243,237,231,.08)">
             </div>
             <div>
-              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;letter-spacing:.04em;margin-bottom:6px">Corretas</div>
-              <input type="number" min="0" max="${e(f.questions)||9999}" placeholder="0" value="${e(f.correct)}" data-field="correct" oninput="setFormCorrectSilent(this.value)" onchange="render()" style="width:100%;padding:14px 12px;text-align:center;font-weight:700;font-size:22px;background:${c.fcOverflow?'rgba(255,255,255,.08)':'rgba(57,255,122,.04)'};border:1px solid ${c.fcOverflow?'#FF0044':'rgba(57,255,122,.18)'}">
+              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.04em;margin-bottom:6px">Corretas</div>
+              <input type="number" min="0" max="${e(f.questions)||9999}" placeholder="0" value="${e(f.correct)}" data-field="correct" oninput="setFormCorrectSilent(this.value)" onchange="render()" style="width:100%;padding:14px 12px;text-align:center;font-weight:700;font-size:22px;background:${c.fcOverflow?'rgba(243,237,231,.08)':'rgba(123,200,164,.04)'};border:1px solid ${c.fcOverflow?'#EF5A57':'rgba(123,200,164,.18)'}">
               ${c.fcOverflow?`<div class="req-hint">máx ${e(f.questions)}</div>`:''}
             </div>
             <div>
-              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;letter-spacing:.04em;margin-bottom:6px">Em branco</div>
-              <input type="number" min="0" placeholder="0" value="${e(f.blank)}" data-field="blank" oninput="setFormBlankSilent(this.value)" onchange="render()" style="width:100%;padding:14px 12px;text-align:center;font-weight:700;font-size:22px;background:rgba(255,255,255,.08);border:1px solid ${c.fbOverflow?'#FF0044':'rgba(255,255,255,.08)'}">
+              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.04em;margin-bottom:6px">Em branco</div>
+              <input type="number" min="0" placeholder="0" value="${e(f.blank)}" data-field="blank" oninput="setFormBlankSilent(this.value)" onchange="render()" style="width:100%;padding:14px 12px;text-align:center;font-weight:700;font-size:22px;background:rgba(243,237,231,.08);border:1px solid ${c.fbOverflow?'#EF5A57':'rgba(243,237,231,.08)'}">
               ${c.fbOverflow?`<div class="req-hint">certas + brancos passam do total</div>`:''}
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch">
-            <div style="text-align:center;padding:10px;border:1px solid ${pctBorder};background:rgba(6,0,15,.4)">
-              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;letter-spacing:.04em;margin-bottom:2px">Acerto</div>
-              <div id="live-pct" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;line-height:1;color:${pctColor};">${c.fpct!=null?c.fpct+'%':'—'}</div>
+            <div style="text-align:center;padding:10px;border:1px solid ${pctBorder};background:rgba(18,15,13,.4)">
+              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.04em;margin-bottom:2px">Acerto</div>
+              <div id="live-pct" style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:34px;line-height:1;color:${pctColor};">${c.fpct!=null?c.fpct+'%':'—'}</div>
               <div id="live-pct-label" style="font-family:'Inter',system-ui,sans-serif;font-size:11px;margin-top:4px;letter-spacing:.04em;;color:${pctColor}">${c.fpct!=null?c.fpctSt.label:'Aguardando dados'}</div>
             </div>
-            <div style="text-align:center;padding:10px;border:1px solid rgba(199,175,207,.35);background:rgba(6,0,15,.4)" title="Regra Cebraspe: cada errada anula uma certa; branco não pontua">
-              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;letter-spacing:.04em;margin-bottom:2px">Líquido Cebraspe</div>
-              <div id="live-liq" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;line-height:1;color:#FFE6EE">${liqLabel(c.fliq)}</div>
-              <div id="live-liq-label" style="font-family:'Inter',system-ui,sans-serif;font-size:11px;margin-top:4px;letter-spacing:.04em;color:#C7AFCF">${liqDetail(S.form)}</div>
+            <div style="text-align:center;padding:10px;border:1px solid rgba(179,167,156,.35);background:rgba(18,15,13,.4)" title="Regra Cebraspe: cada errada anula uma certa; branco não pontua">
+              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.04em;margin-bottom:2px">Líquido Cebraspe</div>
+              <div id="live-liq" style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:34px;line-height:1;color:#F3EDE7">${liqLabel(c.fliq)}</div>
+              <div id="live-liq-label" style="font-family:'Inter',system-ui,sans-serif;font-size:11px;margin-top:4px;letter-spacing:.04em;color:#DDD3C9">${liqDetail(S.form)}</div>
             </div>
           </div>
         </div>
-        <div style="grid-column:1/-1;border:1px solid rgba(255,255,255,.08);background:rgba(6,0,15,.6);padding:18px">
+        <div style="grid-column:1/-1;border:1px solid rgba(243,237,231,.08);background:rgba(18,15,13,.6);padding:18px">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:6px">
             ${lbl('Erros por tipo')}
-            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;letter-spacing:.04em">Quantas erradas de cada tipo; alimenta os padrões de erro</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.04em">Quantas erradas de cada tipo; alimenta os padrões de erro</div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 70px;gap:6px 12px;align-items:center;max-width:560px">
-            ${ERR_TYPES.map(t=>`<div style="font-size:12px;color:#C7AFCF">${e(t)}</div><input type="number" min="0" placeholder="0" value="${e((f.errCounts||{})[t]||'')}" oninput="setErrSilent('${jsq(t)}',this.value)" onchange="render()" style="width:100%;padding:7px;text-align:center;font-weight:700;font-size:14px">`).join('')}
+            ${ERR_TYPES.map(t=>`<div style="font-size:12px;color:#DDD3C9">${e(t)}</div><input type="number" min="0" placeholder="0" value="${e((f.errCounts||{})[t]||'')}" oninput="setErrSilent('${jsq(t)}',this.value)" onchange="render()" style="width:100%;padding:7px;text-align:center;font-weight:700;font-size:14px">`).join('')}
           </div>
-          <div id="err-summary" style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#C7AFCF;margin-top:12px">${errSummary(S.form)}</div>
+          <div id="err-summary" style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#DDD3C9;margin-top:12px">${errSummary(S.form)}</div>
         </div>
-        <div style="grid-column:1/-1;border:1px solid rgba(255,255,255,.08);background:rgba(6,0,15,.6);padding:18px">
+        <div style="grid-column:1/-1;border:1px solid rgba(243,237,231,.08);background:rgba(18,15,13,.6);padding:18px">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:6px">
             ${lbl('Placar por confiança')}
-            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;letter-spacing:.04em">Opcional; alimenta a análise de estratégia de branco</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.04em">Opcional; alimenta a análise de estratégia de branco</div>
           </div>
           <div style="display:grid;grid-template-columns:90px 1fr 1fr;gap:8px;align-items:center;max-width:420px">
-            <div></div><div style="font-size:11px;color:#B080A0;text-align:center">Certas</div><div style="font-size:11px;color:#B080A0;text-align:center">Erradas</div>
+            <div></div><div style="font-size:11px;color:#B3A79C;text-align:center">Certas</div><div style="font-size:11px;color:#B3A79C;text-align:center">Erradas</div>
             ${[['Certeza','cc','ce'],['Dúvida','dc','de'],['Chute','xc','xe']].map(([l,kc,ke])=>`
-            <div style="font-size:12px;color:#C7AFCF">${l}</div>
+            <div style="font-size:12px;color:#DDD3C9">${l}</div>
             <input type="number" min="0" placeholder="0" value="${e((f.conf||{})[kc]||'')}" oninput="setConfSilent('${kc}',this.value)" style="width:100%;padding:8px;text-align:center;font-weight:700;font-size:15px">
             <input type="number" min="0" placeholder="0" value="${e((f.conf||{})[ke]||'')}" oninput="setConfSilent('${ke}',this.value)" style="width:100%;padding:8px;text-align:center;font-weight:700;font-size:15px">`).join('')}
           </div>
-          <div id="conf-summary" style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#C7AFCF;margin-top:12px;line-height:1.6">${confSummary(S.form)}</div>
+          <div id="conf-summary" style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#DDD3C9;margin-top:12px;line-height:1.6">${confSummary(S.form)}</div>
         </div>
         <div style="grid-column:1/-1">
           ${lbl('Notas / Tópicos com Erro')}
           <textarea placeholder="Artigos, súmulas, pegadinhas, padrão de erro para revisão espaçada..." data-field="notes" onchange="setForm('notes',this.value)" rows="4" style="width:100%;padding:12px">${e(f.notes)}</textarea>
         </div>
         <div style="grid-column:1/-1;display:flex;gap:12px;align-items:center;margin-top:4px">
-          <button onclick="${isEdit?'updateSession()':'saveSession()'}" ${c.canSave?'':'disabled'} style="padding:14px 28px;background:rgba(255,255,255,.08);border:1.5px solid #FF0044;color:#FFE6EE;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;;">▸ ${isEdit?'Atualizar Sessão':'Registrar Sessão'}</button>
-          <button onclick="resetForm()" style="padding:14px 20px;background:transparent;border:1px solid rgba(180,140,200,.25);color:#A98FB8;font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.04em;">Limpar</button>
+          <button onclick="${isEdit?'updateSession()':'saveSession()'}" ${c.canSave?'':'disabled'} style="padding:14px 28px;background:rgba(243,237,231,.08);border:1.5px solid #FF7A3D;color:#F3EDE7;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;;">▸ ${isEdit?'Atualizar Sessão':'Registrar Sessão'}</button>
+          <button onclick="resetForm()" style="padding:14px 20px;background:transparent;border:1px solid rgba(179,167,156,.25);color:#B3A79C;font-family:'Inter',system-ui,sans-serif;font-size:12px;letter-spacing:.04em;">Limpar</button>
           ${!c.canSave&&c.saveHint?`<div class="req-hint">↑ ${c.saveHint}</div>`:''}
-          ${S.flash?`<span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#39FF7A;letter-spacing:.04em;">${S.flashMsg}</span>`:''}
+          ${S.flash?`<span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#7BC8A4;letter-spacing:.04em;">${S.flashMsg}</span>`:''}
         </div>
       </div>
     </div>
@@ -972,20 +1119,20 @@ function buildHistory(c){
   const filterOpts=[{name:'ALL',short:'Todas'},...getDiscs().map(d=>({name:d.name,short:d.short,color:d.color}))];
   let chips=filterOpts.map(f=>{
     const active=S.filter===f.name;
-    return`<button onclick="setFilter('${jsq(f.name)}')" style="padding:5px 10px;background:${active?'rgba(255,255,255,.08)':'transparent'};border:1px solid ${active?'#FF0044':'transparent'};color:${active?'#FFE6EE':'#B080A0'};font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;;${active?'':''}">${f.short}</button>`;
+    return`<button onclick="setFilter('${jsq(f.name)}')" style="padding:5px 10px;background:${active?'rgba(243,237,231,.08)':'transparent'};border:1px solid ${active?'#FF7A3D':'transparent'};color:${active?'#F3EDE7':'#B3A79C'};font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;;${active?'':''}">${f.short}</button>`;
   }).join('');
 
   let rows='';
   if(c.hist.length===0){
-    rows=`<div style="padding:48px;text-align:center"><div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5">// nenhum registro${S.filter!=='ALL'?' para esta disciplina':''}</div><div style="font-size:13px;color:#B080A0;margin-top:10px">${S.filter==='ALL'?'Registre sua primeira sessão em <span style="color:#FF0044">Nova Sessão</span>.':'Remova o filtro ou registre sessões desta disciplina.'}</div></div>`;
+    rows=`<div style="padding:48px;text-align:center"><div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">// nenhum registro${S.filter!=='ALL'?' para esta disciplina':''}</div><div style="font-size:13px;color:#B3A79C;margin-top:10px">${S.filter==='ALL'?'Registre sua primeira sessão em <span style="color:#FF7A3D">Nova Sessão</span>.':'Remova o filtro ou registre sessões desta disciplina.'}</div></div>`;
   } else {
     c.hist.forEach(h=>{
-      rows+=`<div class="tt-row" style="display:grid;grid-template-columns:100px 1fr 80px 100px 1fr 90px;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);align-items:center;transition:background .15s;border-left:3px solid ${h.dc}">
-        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A98FB8">${h.dateLabel}</div>
-        <div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#FFE6EE">${e(h.discipline)}</div><div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;margin-top:2px">${h.hours}h${h.questions>0?` · ${h.questions}q`:''} · ${e(h.block)}${h.errorType?` <span style="color:${h.errorType==='Sem erros'?'#39FF7A':'#FF7A99'};margin-left:4px">· ${e(h.errorType)}</span>`:''}</div></div>
-        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0">${e(h.block)}</div>
-        <div><span style="display:inline-block;padding:4px 8px;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:11px;color:${h.pctColor};border:1px solid ${h.pctColor}">${h.pctLabel}</span>${h.liqLabel?`<div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#C7AFCF;margin-top:4px" title="Líquido Cebraspe: certas menos erradas, sobre o total">líq. ${h.liqLabel}</div>`:''}</div>
-        <div style="font-size:12px;color:#A98FB8;line-height:1.5;max-height:38px;overflow:hidden">${e(h.notes)||'—'}</div>
+      rows+=`<div class="tt-row" style="display:grid;grid-template-columns:100px 1fr 80px 100px 1fr 90px;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(243,237,231,.08);align-items:center;transition:background .15s;border-left:3px solid ${h.dc}">
+        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">${h.dateLabel}</div>
+        <div><div style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:13px;color:#F3EDE7">${e(h.discipline)}</div><div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;margin-top:2px">${h.hours}h${h.questions>0?` · ${h.questions}q`:''} · ${e(h.block)}${h.errorType?` <span style="color:${h.errorType==='Sem erros'?'#7BC8A4':'#EF5A57'};margin-left:4px">· ${e(h.errorType)}</span>`:''}</div></div>
+        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">${e(h.block)}</div>
+        <div><span style="display:inline-block;padding:4px 8px;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:11px;color:${h.pctColor};border:1px solid ${h.pctColor}">${h.pctLabel}</span>${h.liqLabel?`<div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#DDD3C9;margin-top:4px" title="Líquido Cebraspe: certas menos erradas, sobre o total">líq. ${h.liqLabel}</div>`:''}</div>
+        <div style="font-size:12px;color:#B3A79C;line-height:1.5;max-height:38px;overflow:hidden">${e(h.notes)||'—'}</div>
         <div style="display:flex;gap:4px;justify-content:flex-end">
           <button class="edit-btn" onclick="editSession(${h.id})" title="Editar sessão">✎ editar</button>
           <button class="del-btn" onclick="deleteSession(${h.id})" title="Excluir sessão">✕</button>
@@ -996,11 +1143,11 @@ function buildHistory(c){
 
   return`<div class="view-content">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px">
-    <div>${sectionTag('// log de sessões')}<h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:#FFE6EE">Histórico de Sessões</h1><div style="font-size:13px;color:#B080A0;margin-top:5px">${S.sessions.length} registros — exibindo ${c.hist.length}${S.filter!=='ALL'?' (filtrado)':''}</div></div>
-    <div style="display:flex;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.08);background:rgba(15,6,23,.65);flex-wrap:wrap;max-width:600px">${chips}</div>
+    <div>${sectionTag('// log de sessões')}<h1 style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:26px;color:#F3EDE7">Histórico de Sessões</h1><div style="font-size:13px;color:#B3A79C;margin-top:5px">${S.sessions.length} registros — exibindo ${c.hist.length}${S.filter!=='ALL'?' (filtrado)':''}</div></div>
+    <div style="display:flex;gap:4px;padding:4px;border:1px solid rgba(243,237,231,.08);background:rgba(27,23,20,.65);flex-wrap:wrap;max-width:600px">${chips}</div>
   </div>
   <div style="${card('padding:0')}">
-    <div style="display:grid;grid-template-columns:100px 1fr 80px 100px 1fr 90px;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.08);font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.04em;color:#B080A0;">
+    <div style="display:grid;grid-template-columns:100px 1fr 80px 100px 1fr 90px;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(243,237,231,.08);background:rgba(243,237,231,.08);font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.04em;color:#B3A79C;">
       <div>Data</div><div>Disciplina</div><div>Bloco</div><div>Acerto</div><div>Notas</div><div></div>
     </div>
     <div style="max-height:600px;overflow-y:auto">${rows}</div>
@@ -1012,7 +1159,7 @@ function buildEvolucao(c){
   const wfOpts=[{k:'all',l:'Tudo'},{k:'w1',l:'Esta semana'},{k:'w2',l:'1 sem atrás'},{k:'w3',l:'2 sem atrás'},{k:'w4',l:'3 sem atrás'},{k:'w5',l:'4 sem atrás'}];
   let wfChips=wfOpts.map(o=>{
     const active=S.weekFilter===o.k;
-    return`<button onclick="setWeekFilter('${o.k}')" style="padding:6px 12px;background:${active?'rgba(255,255,255,.08)':'transparent'};border:1px solid ${active?'#FF0044':'rgba(255,255,255,.08)'};color:${active?'#FFE6EE':'#B080A0'};font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;;${active?'':''}">${o.l}</button>`;
+    return`<button onclick="setWeekFilter('${o.k}')" style="padding:6px 12px;background:${active?'rgba(243,237,231,.08)':'transparent'};border:1px solid ${active?'#FF7A3D':'rgba(243,237,231,.08)'};color:${active?'#F3EDE7':'#B3A79C'};font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;;${active?'':''}">${o.l}</button>`;
   }).join('');
 
   const nCols=Math.max(1,c.discBars.length);
@@ -1020,63 +1167,63 @@ function buildEvolucao(c){
   c.discBars.forEach(b=>{
     dbars+=`<div style="display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:5px">
       <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:11px;color:${b.color};">${b.accDisplay}</div>
-      ${b.liqDisplay?`<div style="font-family:'Inter',system-ui,sans-serif;font-size:10px;color:#C7AFCF">${b.liqDisplay}</div>`:''}
+      ${b.liqDisplay?`<div style="font-family:'Inter',system-ui,sans-serif;font-size:10px;color:#DDD3C9">${b.liqDisplay}</div>`:''}
       <div style="width:100%;max-width:44px;min-height:4px;height:${b.h};background:${b.color};"></div>
     </div>`;
   });
   dbars+=`</div><div style="display:grid;grid-template-columns:repeat(${nCols},1fr);gap:12px;margin-top:8px;padding:0 4px">`;
-  c.discBars.forEach(b=>{dbars+=`<div style="text-align:center;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;letter-spacing:.06em;;line-height:1.3">${e(b.short)}</div>`;});
+  c.discBars.forEach(b=>{dbars+=`<div style="text-align:center;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.06em;;line-height:1.3">${e(b.short)}</div>`;});
   dbars+='</div>';
 
   let dailyBars=`<div style="display:grid;grid-template-columns:repeat(14,1fr);gap:6px;height:180px;align-items:flex-end">`;
   c.daily14.forEach(d=>{
     dailyBars+=`<div style="display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px" title="${fmtLong(d.date)} — ${d.hrs.toFixed(1)}h">
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:${d.hrs>0?'#FF6688':'#9377A4'}">${d.label}</div>
+      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:${d.hrs>0?'#FFA273':'#857A70'}">${d.label}</div>
       <div style="width:100%;min-height:3px;border-radius:2px 2px 0 0;height:${d.h};background:${d.color};"></div>
     </div>`;
   });
   dailyBars+=`</div><div style="display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin-top:6px">`;
-  c.daily14.forEach(d=>{dailyBars+=`<div style="text-align:center;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5">${d.day}</div>`;});
+  c.daily14.forEach(d=>{dailyBars+=`<div style="text-align:center;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">${d.day}</div>`;});
   dailyBars+='</div>';
 
   let errHtml=c.errBars.length===0
-    ?`<div style="padding:24px;text-align:center;border:1px solid rgba(57,255,122,.2)"><div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#39FF7A;">// limpo. nenhum padrão de erro.</div></div>`
+    ?`<div style="padding:24px;text-align:center;border:1px solid rgba(123,200,164,.2)"><div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#7BC8A4;">// limpo. nenhum padrão de erro.</div></div>`
     :'';
   c.errBars.forEach(eb=>{
     errHtml+=`<div style="margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;margin-bottom:5px">
-        <span style="font-family:'Space Grotesk',sans-serif;font-size:12px;color:#FFE6EE">${e(eb.t)}</span>
-        <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#FF0044;">${eb.c}×</span>
+        <span style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#F3EDE7">${e(eb.t)}</span>
+        <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#FF7A3D;">${eb.c}×</span>
       </div>
-      <div style="height:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);overflow:hidden">
-        <div style="height:100%;width:${eb.w};background:#7A0022;"></div>
+      <div style="height:8px;background:rgba(243,237,231,.08);border:1px solid rgba(243,237,231,.08);overflow:hidden">
+        <div style="height:100%;width:${eb.w};background:#4A2A1C;"></div>
       </div>
     </div>`;
   });
 
   return`<div class="view-content">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px">
-    <div>${sectionTag('// análise de evolução')}<h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:#FFE6EE">Evolução</h1>${c.evRangeLabel?`<div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;letter-spacing:.12em;margin-top:4px">PERÍODO: ${c.evRangeLabel}</div>`:''}</div>
-    <div style="display:flex;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.08);background:rgba(15,6,23,.65)">${wfChips}</div>
+    <div>${sectionTag('// análise de evolução')}<h1 style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:26px;color:#F3EDE7">Evolução</h1>${c.evRangeLabel?`<div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.12em;margin-top:4px">PERÍODO: ${c.evRangeLabel}</div>`:''}</div>
+    <div style="display:flex;gap:4px;padding:4px;border:1px solid rgba(243,237,231,.08);background:rgba(27,23,20,.65)">${wfChips}</div>
   </div>
   <div style="${card('margin-bottom:16px')}">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px">
-      <div>${sectionTag('// average accuracy')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#FFE6EE">% de acerto médio por disciplina</h2></div>
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0">cor = status do gap</div>
+      <div>${sectionTag('// average accuracy')}<h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:16px;color:#F3EDE7">% de acerto médio por disciplina</h2></div>
+      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">cor = status do gap</div>
     </div>
     ${dbars}
     <div style="display:flex;gap:14px;margin-top:10px;flex-wrap:wrap">
-      ${[['#39FF7A','>70% Consolidada'],['#FFB400','40-70% Atenção'],['#FF0044','<40% Gap Crítico']].map(([c,l])=>`<span style="font-size:11px;color:${c};font-family:'Inter',system-ui,sans-serif">◉ ${l}</span>`).join('')}
+      ${[['#7BC8A4','>70% Consolidada'],['#EBC55F','40-70% Atenção'],['#EF5A57','<40% Lacuna crítica']].map(([c,l])=>`<span style="font-size:11px;color:${c};font-family:'Inter',system-ui,sans-serif">◉ ${l}</span>`).join('')}
     </div>
   </div>
   <div style="${card('margin-bottom:16px')}">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;flex-wrap:wrap;gap:8px">
-      <div>${sectionTag('// blank strategy')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#FFE6EE">Estratégia de branco</h2></div>
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0">líquido Cebraspe em cada estratégia, só nas sessões com placar por confiança</div>
+      <div>${sectionTag('// blank strategy')}<h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:16px;color:#F3EDE7">Estratégia de branco</h2></div>
+      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">líquido Cebraspe em cada estratégia, só nas sessões com placar por confiança</div>
     </div>
-    ${c.confStrat.length===0?`<div style="padding:16px;text-align:center;color:#A994B5;font-style:italic">Preencha o placar por confiança ao registrar as sessões para ver esta análise.</div>`:
-    `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#C7AFCF">
-      <thead><tr style="color:#B080A0;font-size:11px;text-align:right">
+    ${c.confStrat.length===0?`<div style="padding:16px;text-align:center;color:#B3A79C;font-style:italic">Preencha o placar por confiança ao registrar as sessões para ver esta análise.</div>`:
+    `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#DDD3C9">
+      <thead><tr style="color:#B3A79C;font-size:11px;text-align:right">
         <th style="text-align:left;padding:6px 8px;font-weight:500">Disciplina</th>
         <th style="padding:6px 8px;font-weight:500" title="Acerto quando respondeu com certeza">Certeza</th>
         <th style="padding:6px 8px;font-weight:500" title="Acerto quando respondeu com dúvida">Dúvida</th>
@@ -1086,45 +1233,45 @@ function buildEvolucao(c){
         <th style="padding:6px 8px;font-weight:500">Branco em dúvida e chute</th>
       </tr></thead>
       <tbody>${c.confStrat.map(r=>{
-        const cell=(v,lab)=>`<td style="padding:8px;text-align:right;font-weight:${r.best===lab?'700':'400'};color:${r.best===lab?'#39FF7A':'#C7AFCF'}">${liqLabel(v)}</td>`;
-        return `<tr style="border-top:1px solid rgba(255,255,255,.08)">
-          <td style="padding:8px;color:#FFE6EE"><span style="display:inline-block;width:6px;height:6px;background:${r.color};margin-right:6px"></span>${e(r.name)}<div style="font-size:10px;color:#A994B5">${r.q} itens · ${r.n} sessão(ões)</div></td>
+        const cell=(v,lab)=>`<td style="padding:8px;text-align:right;font-weight:${r.best===lab?'700':'400'};color:${r.best===lab?'#7BC8A4':'#DDD3C9'}">${liqLabel(v)}</td>`;
+        return `<tr style="border-top:1px solid rgba(243,237,231,.08)">
+          <td style="padding:8px;color:#F3EDE7"><span style="display:inline-block;width:6px;height:6px;background:${r.color};margin-right:6px"></span>${e(r.name)}<div style="font-size:10px;color:#B3A79C">${r.q} itens · ${r.n} sessão(ões)</div></td>
           <td style="padding:8px;text-align:right">${r.rC}</td><td style="padding:8px;text-align:right">${r.rD}</td><td style="padding:8px;text-align:right">${r.rX}</td>
           ${cell(r.sim.tudo,'Responder tudo')}${cell(r.sim.semChute,'Branco no chute')}${cell(r.sim.soCerteza,'Branco em dúvida e chute')}
         </tr>`;}).join('')}</tbody></table></div>
-    <div style="font-size:11px;color:#A994B5;margin-top:10px">Em verde, a estratégia que daria o maior líquido. Com poucos itens a diferença é ruído: espere pelo menos uns 100 itens por disciplina antes de mudar a forma de responder.</div>`}
+    <div style="font-size:11px;color:#B3A79C;margin-top:10px">Em verde, a estratégia que daria o maior líquido. Com poucos itens a diferença é ruído: espere pelo menos uns 100 itens por disciplina antes de mudar a forma de responder.</div>`}
   </div>
   <div class="grid-2col" style="display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:16px">
     <div style="${card()}">
-      <div style="margin-bottom:20px">${sectionTag('// last 14 days')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#FFE6EE">Horas diárias <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0">verde = meta do dia atingida</span></h2></div>
+      <div style="margin-bottom:20px">${sectionTag('// last 14 days')}<h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:16px;color:#F3EDE7">Horas diárias <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">verde = meta do dia atingida</span></h2></div>
       ${dailyBars}
     </div>
     <div style="${card()}">
-      <div style="margin-bottom:16px">${sectionTag('// error patterns')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#FFE6EE">Padrões de Erro</h2></div>
+      <div style="margin-bottom:16px">${sectionTag('// error patterns')}<h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:16px;color:#F3EDE7">Padrões de Erro</h2></div>
       ${errHtml}
     </div>
   </div>
   <div style="${card('margin-bottom:16px')}">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px">
-      <div>${sectionTag('// trend analysis')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#FFE6EE">Tendência por Disciplina</h2></div>
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;letter-spacing:.12em">ÚLTIMOS 14D vs 14D ANTERIORES</div>
+      <div>${sectionTag('// trend analysis')}<h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:16px;color:#F3EDE7">Tendência por Disciplina</h2></div>
+      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.12em">ÚLTIMOS 14D vs 14D ANTERIORES</div>
     </div>
-    ${c.trend.length===0?`<div style="padding:20px;text-align:center;color:#A994B5;font-style:italic">Sem dados suficientes</div>`:
+    ${c.trend.length===0?`<div style="padding:20px;text-align:center;color:#B3A79C;font-style:italic">Sem dados suficientes</div>`:
     `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">
       ${c.trend.map(t=>{
         const arrow = t.dir==='up'?'▲':t.dir==='down'?'▼':t.dir==='new'?'★':'→';
-        const arrowColor = t.dir==='up'?'#39FF7A':t.dir==='down'?'#FF0044':t.dir==='new'?'#FFB400':'#A994B5';
+        const arrowColor = t.dir==='up'?'#7BC8A4':t.dir==='down'?'#EF5A57':t.dir==='new'?'#EBC55F':'#B3A79C';
         const deltaStr = t.delta>0?'+'+t.delta+'%':t.delta<0?t.delta+'%':t.dir==='new'?'novo':'estável';
         const rPct = t.rAcc!==null?Math.round(t.rAcc*100)+'%':'—';
-        return `<div style="border:1px solid rgba(255,255,255,.08);background:rgba(6,0,15,.4);padding:14px;display:flex;align-items:center;gap:12px">
+        return `<div style="border:1px solid rgba(243,237,231,.08);background:rgba(18,15,13,.4);padding:14px;display:flex;align-items:center;gap:12px">
           <div style="width:4px;height:36px;background:${t.color};flex-shrink:0"></div>
           <div style="flex:1;min-width:0">
-            <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12px;color:#FFE6EE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(t.name)}</div>
-            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;margin-top:2px">${t.rQ}q recentes — ${t.oQ}q antes</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:12px;color:#F3EDE7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(t.name)}</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;margin-top:2px">${t.rQ}q recentes — ${t.oQ}q antes</div>
           </div>
           <div style="text-align:right;flex-shrink:0">
-            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:${arrowColor};">${arrow} ${deltaStr}</div>
-            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0">${rPct} atual</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:16px;color:${arrowColor};">${arrow} ${deltaStr}</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">${rPct} atual</div>
           </div>
         </div>`;
       }).join('')}
@@ -1132,60 +1279,60 @@ function buildEvolucao(c){
   </div>
   <div class="grid-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
     <div style="${card()}">
-      <div style="margin-bottom:18px">${sectionTag('// forecast')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#FFE6EE">Projeção até a Prova</h2></div>
+      <div style="margin-bottom:18px">${sectionTag('// forecast')}<h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:16px;color:#F3EDE7">Projeção até a Prova</h2></div>
       ${c.forecast.dExam===null?
-        `<div style="padding:24px;text-align:center;border:1px solid rgba(255,255,255,.08)">
-          <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;letter-spacing:.1em">// configure a data da prova no cabeçalho</div>
-          <div style="font-size:12px;color:#A994B5;margin-top:8px">A projeção precisa de uma data-alvo para calcular.</div>
+        `<div style="padding:24px;text-align:center;border:1px solid rgba(243,237,231,.08)">
+          <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.1em">// configure a data da prova no cabeçalho</div>
+          <div style="font-size:12px;color:#B3A79C;margin-top:8px">A projeção precisa de uma data-alvo para calcular.</div>
         </div>`:
         `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
-          <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);padding:14px;text-align:center">
-            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;letter-spacing:.04em;margin-bottom:6px">Dias restantes</div>
-            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:#FF0044;">${c.forecast.dExam}</div>
+          <div style="background:rgba(243,237,231,.08);border:1px solid rgba(243,237,231,.08);padding:14px;text-align:center">
+            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.04em;margin-bottom:6px">Dias restantes</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:28px;color:#FF7A3D;">${c.forecast.dExam}</div>
           </div>
-          <div style="background:rgba(57,255,122,.04);border:1px solid rgba(57,255,122,.18);padding:14px;text-align:center">
-            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0;letter-spacing:.04em;margin-bottom:6px">MÉDIA SEMANAL (14D)</div>
-            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:#39FF7A;">${fmtH(c.forecast.avgWeeklyH)}h</div>
+          <div style="background:rgba(123,200,164,.04);border:1px solid rgba(123,200,164,.18);padding:14px;text-align:center">
+            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.04em;margin-bottom:6px">MÉDIA SEMANAL (14D)</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:28px;color:#7BC8A4;">${fmtH(c.forecast.avgWeeklyH)}h</div>
           </div>
         </div>
-        <div style="border:1px solid rgba(255,255,255,.08);background:rgba(6,0,15,.4);padding:16px">
-          <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#FF0044;letter-spacing:.04em;margin-bottom:12px;">Projeção no ritmo atual</div>
+        <div style="border:1px solid rgba(243,237,231,.08);background:rgba(18,15,13,.4);padding:16px">
+          <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#FF7A3D;letter-spacing:.04em;margin-bottom:12px;">Projeção no ritmo atual</div>
           <div style="display:flex;gap:20px;flex-wrap:wrap">
             <div>
-              <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#FFE6EE">${c.forecast.projectedH!==null?c.forecast.projectedH+'h':'—'}</div>
-              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;margin-top:2px">horas totais projetadas</div>
+              <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:22px;color:#F3EDE7">${c.forecast.projectedH!==null?c.forecast.projectedH+'h':'—'}</div>
+              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;margin-top:2px">horas totais projetadas</div>
             </div>
             <div>
-              <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#FFE6EE">${c.forecast.projectedQ!==null?c.forecast.projectedQ+'q':'—'}</div>
-              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;margin-top:2px">questões projetadas (${c.forecast.avgQperH}q/h)</div>
+              <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:22px;color:#F3EDE7">${c.forecast.projectedQ!==null?c.forecast.projectedQ+'q':'—'}</div>
+              <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;margin-top:2px">questões projetadas (${c.forecast.avgQperH}q/h)</div>
             </div>
           </div>
-          <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#B080A0;line-height:1.6">
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(243,237,231,.08);font-size:11px;color:#B3A79C;line-height:1.6">
             ${c.forecast.avgWeeklyH<WEEKLY_TARGET_H?
-              `<span style="color:#FFB400">⚠</span> Sua média (${fmtH(c.forecast.avgWeeklyH)}h por semana) está abaixo da meta de ${fmtH(WEEKLY_TARGET_H)}h. Com a meta atingida, seriam <span style="color:#FFE6EE;font-weight:600">${c.forecast.targetH}h</span> até a prova.`:
-              `<span style="color:#39FF7A">✓</span> Sua média semanal está na meta ou acima. Continue no ritmo.`
+              `<span style="color:#EBC55F">⚠</span> Sua média (${fmtH(c.forecast.avgWeeklyH)}h por semana) está abaixo da meta de ${fmtH(WEEKLY_TARGET_H)}h. Com a meta atingida, seriam <span style="color:#F3EDE7;font-weight:600">${c.forecast.targetH}h</span> até a prova.`:
+              `<span style="color:#7BC8A4">✓</span> Sua média semanal está na meta ou acima. Continue no ritmo.`
             }
           </div>
         </div>`
       }
     </div>
     <div style="${card()}">
-      <div style="margin-bottom:18px">${sectionTag('// priority ranking')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#FFE6EE">Ranking de Prioridade</h2></div>
-      <div style="font-size:11px;color:#A994B5;margin-bottom:14px">Disciplinas com menor líquido Cebraspe primeiro: onde investir mais tempo.</div>
-      ${c.priority.length===0?`<div style="color:#A994B5;font-style:italic;padding:16px;text-align:center">Sem dados</div>`:
+      <div style="margin-bottom:18px">${sectionTag('// priority ranking')}<h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:16px;color:#F3EDE7">Ranking de Prioridade</h2></div>
+      <div style="font-size:11px;color:#B3A79C;margin-bottom:14px">Disciplinas com menor líquido Cebraspe primeiro: onde investir mais tempo.</div>
+      ${c.priority.length===0?`<div style="color:#B3A79C;font-style:italic;padding:16px;text-align:center">Sem dados</div>`:
       c.priority.map((p,i)=>{
         const rank = i+1;
         const isTop3 = rank<=3;
-        const rankColor = rank===1?'#FF0044':rank===2?'#FF5577':rank===3?'#FFB400':'#A994B5';
-        return `<div style="display:flex;align-items:center;gap:12px;padding:12px 0;${i<c.priority.length-1?'border-bottom:1px solid rgba(255,255,255,.08)':''}">
+        const rankColor = rank===1?'#FF7A3D':rank===2?'#FFA273':rank===3?'#EBC55F':'#B3A79C';
+        return `<div style="display:flex;align-items:center;gap:12px;padding:12px 0;${i<c.priority.length-1?'border-bottom:1px solid rgba(243,237,231,.08)':''}">
           <div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1px solid ${rankColor};font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:12px;color:${rankColor};flex-shrink:0;${isTop3?''+rankColor+'44':''}">${rank}</div>
           <div style="width:4px;height:22px;background:${p.color};flex-shrink:0"></div>
           <div style="flex:1;min-width:0">
-            <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12px;color:#FFE6EE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(p.name)}</div>
-            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;margin-top:2px">${p.tq}q resolvidas — ${p.th}h estudadas</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:12px;color:#F3EDE7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(p.name)}</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;margin-top:2px">${p.tq}q resolvidas — ${p.th}h estudadas</div>
           </div>
           <div style="text-align:right;flex-shrink:0">
-            <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:14px;color:#FFE6EE;" title="Líquido Cebraspe">${p.tq>0?'líq. '+p.liqLabel:'—'}</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:14px;color:#F3EDE7;" title="Líquido Cebraspe">${p.tq>0?'líq. '+p.liqLabel:'—'}</div>
             <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:${p.st.color};letter-spacing:.04em">${p.tq>0?'bruto '+p.accLabel+' · '+p.st.label:p.st.label}</div>
           </div>
         </div>`;
@@ -1204,7 +1351,7 @@ const PRESETS = [
   {name:'Personalizado',discs:[]},
 ];
 
-const DISC_COLORS_POOL = ['#FF2D66','#FF5577','#D946A8','#B864E8','#8A7CFF','#5AC8FF','#FFB400','#39FF7A','#FF8844','#CC66FF','#66CCFF','#FF66AA'];
+const DISC_COLORS_POOL = ['#E8735A','#F2A65A','#E9C46A','#D98BA6','#B3A6E8','#7A9CC6','#5FB7C9','#95C9A9','#C7B38A','#A8C77F'];
 
 function selectPreset(idx){
   const p = PRESETS[idx];
@@ -1257,20 +1404,20 @@ function buildOnboarding(){
   var presetCards = '';
   PRESETS.forEach(function(p, i){
     var isActive = S.examName === p.name;
-    var bg = isActive ? 'rgba(255,255,255,.08)' : 'rgba(6,0,15,.4)';
-    var bdr = isActive ? '#FF0044' : 'rgba(255,255,255,.08)';
-    var clr = isActive ? '#FFE6EE' : '#B080A0';
+    var bg = isActive ? 'rgba(243,237,231,.08)' : 'rgba(18,15,13,.4)';
+    var bdr = isActive ? '#FF7A3D' : 'rgba(243,237,231,.08)';
+    var clr = isActive ? '#F3EDE7' : '#B3A79C';
     var shadow = isActive ? '' : '';
-    var nameClr = isActive ? '#FFE6EE' : '#A98FB8';
+    var nameClr = isActive ? '#F3EDE7' : '#B3A79C';
     var discPreview = '';
     if(p.discs.length > 0){
       var shown = p.discs.slice(0, 4).join(', ');
       if(p.discs.length > 4) shown += ' +' + (p.discs.length - 4);
-      discPreview = '<div style="font-size:11px;color:#A994B5;margin-top:4px">' + e(shown) + '</div>';
+      discPreview = '<div style="font-size:11px;color:#B3A79C;margin-top:4px">' + e(shown) + '</div>';
     } else {
-      discPreview = '<div style="font-size:11px;color:#A994B5;margin-top:4px">Defina suas próprias disciplinas</div>';
+      discPreview = '<div style="font-size:11px;color:#B3A79C;margin-top:4px">Defina suas próprias disciplinas</div>';
     }
-    presetCards += '<button onclick="selectPreset(' + i + ')" style="padding:14px 16px;background:' + bg + ';border:1px solid ' + bdr + ';color:' + clr + ';font-family:Space Grotesk,sans-serif;font-weight:500;font-size:13px;text-align:left;cursor:pointer;' + shadow + '">' +
+    presetCards += '<button onclick="selectPreset(' + i + ')" style="padding:14px 16px;background:' + bg + ';border:1px solid ' + bdr + ';color:' + clr + ';font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:13px;text-align:left;cursor:pointer;' + shadow + '">' +
       '<div style="font-weight:600;color:' + nameClr + '">' + e(p.name) + '</div>' +
       discPreview +
       '</button>';
@@ -1279,45 +1426,45 @@ function buildOnboarding(){
   var customSection = '';
   if(S.examName === 'Personalizado'){
     customSection = '<div style="margin-bottom:20px">' +
-      '<div style="font-family:JetBrains Mono,monospace;font-size:10px;color:#B080A0;letter-spacing:.04em;margin-bottom:8px">Nome do concurso ou prova</div>' +
-      '<input id="ob-exam-custom" type="text" placeholder="ex: Concurso Receita Federal" style="width:100%;padding:12px;background:rgba(6,0,15,.6);border:1px solid rgba(255,255,255,.08);color:#FFE6EE;font-size:14px;box-sizing:border-box">' +
+      '<div style="font-family:Inter,system-ui,sans-serif;font-size:10px;color:#B3A79C;letter-spacing:.04em;margin-bottom:8px">Nome do concurso ou prova</div>' +
+      '<input id="ob-exam-custom" type="text" placeholder="ex: Concurso Receita Federal" style="width:100%;padding:12px;background:rgba(18,15,13,.6);border:1px solid rgba(243,237,231,.08);color:#F3EDE7;font-size:14px;box-sizing:border-box">' +
       '</div>' +
       '<div style="margin-bottom:20px">' +
-      '<div style="font-family:JetBrains Mono,monospace;font-size:10px;color:#B080A0;letter-spacing:.04em;margin-bottom:8px">DISCIPLINAS (uma por linha)</div>' +
-      '<textarea id="ob-discs-custom" rows="6" placeholder="Direito Constitucional\nDireito Administrativo\n..." style="width:100%;padding:12px;background:rgba(6,0,15,.6);border:1px solid rgba(255,255,255,.08);color:#FFE6EE;font-size:13px;box-sizing:border-box;line-height:1.6"></textarea>' +
+      '<div style="font-family:Inter,system-ui,sans-serif;font-size:10px;color:#B3A79C;letter-spacing:.04em;margin-bottom:8px">DISCIPLINAS (uma por linha)</div>' +
+      '<textarea id="ob-discs-custom" rows="6" placeholder="Direito Constitucional\nDireito Administrativo\n..." style="width:100%;padding:12px;background:rgba(18,15,13,.6);border:1px solid rgba(243,237,231,.08);color:#F3EDE7;font-size:13px;box-sizing:border-box;line-height:1.6"></textarea>' +
       '</div>';
   }
 
   var btnDisabled = S.examName ? '' : 'disabled';
-  var btnBorder = S.examName ? '#FF0044' : 'rgba(255,255,255,.08)';
-  var btnColor = S.examName ? '#FFE6EE' : '#A994B5';
+  var btnBorder = S.examName ? '#FF7A3D' : 'rgba(243,237,231,.08)';
+  var btnColor = S.examName ? '#F3EDE7' : '#B3A79C';
   var btnShadow = S.examName ? 'cursor:pointer' : '';
   var nameDefault = S.userName ? S.userName.split(' —')[0].split(' ·')[0] : '';
 
   return '<div class="view-content" style="max-width:700px;margin:0 auto">' +
     '<div style="text-align:center;margin-bottom:32px;padding-top:20px">' +
-      '<div style="width:60px;height:60px;border:2px solid #FF0044;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">' +
-        '<span style="font-family:JetBrains Mono,monospace;font-weight:700;color:#FF0044;font-size:20px;">ST</span>' +
+      '<div style="width:60px;height:60px;border:2px solid #FF7A3D;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">' +
+        '<span style="font-family:Inter,system-ui,sans-serif;font-weight:700;color:#FF7A3D;font-size:20px;">ST</span>' +
       '</div>' +
-      '<h1 style="font-family:Space Grotesk,sans-serif;font-weight:700;font-size:28px;color:#FFE6EE;margin-bottom:8px">Study Tracker</h1>' +
-      '<div style="font-size:14px;color:#B080A0;line-height:1.6">Acompanhe seus estudos, identifique gaps e evolua com dados reais.</div>' +
+      '<h1 style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:28px;color:#F3EDE7;margin-bottom:8px">Study Tracker</h1>' +
+      '<div style="font-size:14px;color:#B3A79C;line-height:1.6">Acompanhe seus estudos, identifique gaps e evolua com dados reais.</div>' +
     '</div>' +
-    '<div style="border:1px solid rgba(255,255,255,.08);background:rgba(15,6,23,.7);padding:28px;margin-bottom:20px">' +
-      '<div style="font-family:JetBrains Mono,monospace;font-size:10px;letter-spacing:.04em;color:#FF0044;margin-bottom:16px;">Configuração inicial</div>' +
+    '<div style="border:1px solid rgba(243,237,231,.08);background:rgba(27,23,20,.7);padding:28px;margin-bottom:20px">' +
+      '<div style="font-family:Inter,system-ui,sans-serif;font-size:10px;letter-spacing:.04em;color:#FF7A3D;margin-bottom:16px;">Configuração inicial</div>' +
       '<div style="margin-bottom:20px">' +
-        '<div style="font-family:JetBrains Mono,monospace;font-size:10px;color:#B080A0;letter-spacing:.04em;margin-bottom:8px">Seu nome</div>' +
-        '<input id="ob-name" type="text" placeholder="ex: Virginia" value="' + e(nameDefault) + '" style="width:100%;padding:12px;background:rgba(6,0,15,.6);border:1px solid rgba(255,255,255,.08);color:#FFE6EE;font-size:14px;box-sizing:border-box">' +
+        '<div style="font-family:Inter,system-ui,sans-serif;font-size:10px;color:#B3A79C;letter-spacing:.04em;margin-bottom:8px">Seu nome</div>' +
+        '<input id="ob-name" type="text" placeholder="ex: Virginia" value="' + e(nameDefault) + '" style="width:100%;padding:12px;background:rgba(18,15,13,.6);border:1px solid rgba(243,237,231,.08);color:#F3EDE7;font-size:14px;box-sizing:border-box">' +
       '</div>' +
       '<div style="margin-bottom:24px">' +
-        '<div style="font-family:JetBrains Mono,monospace;font-size:10px;color:#B080A0;letter-spacing:.04em;margin-bottom:10px">QUAL PROVA OU CONCURSO?</div>' +
+        '<div style="font-family:Inter,system-ui,sans-serif;font-size:10px;color:#B3A79C;letter-spacing:.04em;margin-bottom:10px">QUAL PROVA OU CONCURSO?</div>' +
         '<div style="display:flex;flex-direction:column;gap:8px">' + presetCards + '</div>' +
       '</div>' +
       customSection +
       '<div style="display:flex;gap:12px;margin-top:8px">' +
-        '<button onclick="finishOnboarding()" ' + btnDisabled + ' style="flex:1;padding:14px;background:rgba(255,255,255,.08);border:1.5px solid ' + btnBorder + ';color:' + btnColor + ';font-family:Space Grotesk,sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;;' + btnShadow + '">▸ COMEÇAR</button>' +
+        '<button onclick="finishOnboarding()" ' + btnDisabled + ' style="flex:1;padding:14px;background:rgba(243,237,231,.08);border:1.5px solid ' + btnBorder + ';color:' + btnColor + ';font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;;' + btnShadow + '">▸ COMEÇAR</button>' +
       '</div>' +
     '</div>' +
-    '<div style="text-align:center;font-size:11px;color:#A994B5;padding:12px">Você pode alterar tudo isso depois nas configurações.</div>' +
+    '<div style="text-align:center;font-size:11px;color:#B3A79C;padding:12px">Você pode alterar tudo isso depois nas configurações.</div>' +
   '</div>';
 }
 
@@ -1345,68 +1492,68 @@ ${BLANK_SQL}
 ${TRAIL_SQL}`;
 
   const sbInfo={
-    'init':     {dot:'#A994B5',label:'inicializando'},
-    'local':    {dot:'#FFB400',label:'LOCAL — sem nuvem'},
-    'connecting':{dot:'#FFB400',label:'conectando...'},
-    'connected':{dot:'#39FF7A',label:'Conectado: '+S.sbUrl.replace('https://','').split('.')[0]},
-    'error':    {dot:'#FF0044',label:'Erro: '+S.sbError.slice(0,60)},
-  }[S.sbStatus]||{dot:'#A994B5',label:''};
+    'init':     {dot:'#B3A79C',label:'inicializando'},
+    'local':    {dot:'#EBC55F',label:'LOCAL — sem nuvem'},
+    'connecting':{dot:'#EBC55F',label:'conectando...'},
+    'connected':{dot:'#7BC8A4',label:'Conectado: '+S.sbUrl.replace('https://','').split('.')[0]},
+    'error':    {dot:'#FF7A3D',label:'Erro: '+S.sbError.slice(0,60)},
+  }[S.sbStatus]||{dot:'#B3A79C',label:''};
 
   return`<div class="view-content">
-  ${S.sbUrl&&S.blankCloud==='missing'?`<div style="${card('margin-bottom:16px;border-color:rgba(255,180,0,.4)')}"><div style="font-size:13px;color:#FFB400;margin-bottom:8px">Os itens em branco, o placar por confiança e os erros por tipo estão salvos só neste aparelho. Para sincronizar com a nuvem, rode estas linhas uma vez no SQL Editor do Supabase e recarregue a página:</div><div style="background:#06000F;border:1px solid rgba(255,255,255,.08);padding:12px;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A98FB8;white-space:pre;overflow-x:auto">${e(BLANK_SQL)}</div></div>`:''}
+  ${S.sbUrl&&S.blankCloud==='missing'?`<div style="${card('margin-bottom:16px;border-color:rgba(235,197,95,.4)')}"><div style="font-size:13px;color:#EBC55F;margin-bottom:8px">Os itens em branco, o placar por confiança e os erros por tipo estão salvos só neste aparelho. Para sincronizar com a nuvem, rode estas linhas uma vez no SQL Editor do Supabase e recarregue a página:</div><div style="background:#120F0D;border:1px solid rgba(243,237,231,.08);padding:12px;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;white-space:pre;overflow-x:auto">${e(BLANK_SQL)}</div></div>`:''}
   <div style="margin-bottom:28px">
     ${sectionTag('// configuração de nuvem')}
-    <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:#FFE6EE">Configurações</h1>
+    <h1 style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:26px;color:#F3EDE7">Configurações</h1>
   </div>
-  <div style="border:1px solid rgba(255,255,255,.08);background:rgba(15,6,23,.7);padding:24px;margin-bottom:20px;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end">
-    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#C7AFCF">Data da prova
+  <div style="border:1px solid rgba(243,237,231,.08);background:rgba(27,23,20,.7);padding:24px;margin-bottom:20px;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#DDD3C9">Data da prova
       <input type="date" value="${e(S.examDate)}" min="2026-01-01" max="2030-12-31" data-field="examDate" onchange="setExamDate(this.value)" onblur="render()" style="padding:10px 12px;font-family:'Inter',system-ui,sans-serif;font-size:13px;color-scheme:dark;width:190px"></label>
-    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#C7AFCF;flex:1;min-width:220px">Nome exibido no app
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#DDD3C9;flex:1;min-width:220px">Nome exibido no app
       <input type="text" value="${e(S.userName)}" onchange="setUserName(this.value)" style="padding:10px 12px;font-size:13px"></label>
   </div>
-  <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;color:#FFE6EE;margin-bottom:6px">Nuvem (Supabase)</div>
-  <div style="font-size:13px;color:#C1A6BC;margin-bottom:16px">Gratuito; seus dados não somem se o cache do navegador for limpo e aparecem em qualquer aparelho.</div>
+  <div style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:17px;color:#F3EDE7;margin-bottom:6px">Nuvem (Supabase)</div>
+  <div style="font-size:13px;color:#DDD3C9;margin-bottom:16px">Gratuito; seus dados não somem se o cache do navegador for limpo e aparecem em qualquer aparelho.</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px" class="grid-2col">
-    <div style="border:1px solid rgba(255,255,255,.08);background:rgba(15,6,23,.7);padding:24px">
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.04em;color:#FF0044;margin-bottom:16px">Passo 1: criar as tabelas</div>
-      <div style="font-size:13px;color:#A98FB8;margin-bottom:12px;line-height:1.7">Acesse <a href="https://supabase.com" target="_blank" style="color:#39FF7A">supabase.com</a>, crie uma conta gratuita, inicie um projeto novo e execute este SQL no <b style="color:#FFE6EE">SQL Editor</b>:</div>
-      <div style="background:#06000F;border:1px solid rgba(255,255,255,.08);padding:14px;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A98FB8;line-height:1.8;white-space:pre;overflow-x:auto">${e(SQL)}</div>
+    <div style="border:1px solid rgba(243,237,231,.08);background:rgba(27,23,20,.7);padding:24px">
+      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.04em;color:#FF7A3D;margin-bottom:16px">Passo 1: criar as tabelas</div>
+      <div style="font-size:13px;color:#B3A79C;margin-bottom:12px;line-height:1.7">Acesse <a href="https://supabase.com" target="_blank" style="color:#7BC8A4">supabase.com</a>, crie uma conta gratuita, inicie um projeto novo e execute este SQL no <b style="color:#F3EDE7">SQL Editor</b>:</div>
+      <div style="background:#120F0D;border:1px solid rgba(243,237,231,.08);padding:14px;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;line-height:1.8;white-space:pre;overflow-x:auto">${e(SQL)}</div>
     </div>
-    <div style="border:1px solid rgba(255,255,255,.08);background:rgba(15,6,23,.7);padding:24px">
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.04em;color:#FF0044;margin-bottom:16px">Passo 2: inserir as credenciais</div>
-      <div style="font-size:13px;color:#A98FB8;margin-bottom:18px;line-height:1.7">No projeto Supabase: <b style="color:#FFE6EE">Settings → API</b>. Copie a <b style="color:#FFE6EE">Project URL</b> e a <b style="color:#FFE6EE">anon public</b> key.</div>
+    <div style="border:1px solid rgba(243,237,231,.08);background:rgba(27,23,20,.7);padding:24px">
+      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.04em;color:#FF7A3D;margin-bottom:16px">Passo 2: inserir as credenciais</div>
+      <div style="font-size:13px;color:#B3A79C;margin-bottom:18px;line-height:1.7">No projeto Supabase: <b style="color:#F3EDE7">Settings → API</b>. Copie a <b style="color:#F3EDE7">Project URL</b> e a <b style="color:#F3EDE7">anon public</b> key.</div>
       <div style="margin-bottom:14px">
-        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#FF0044;letter-spacing:.04em;margin-bottom:6px">Project URL</div>
-        <input id="sb-url-inp" type="text" placeholder="https://xxxxxxxxxxxx.supabase.co" value="${e(S.sbUrl)}" style="width:100%;padding:10px 12px;background:rgba(6,0,15,.6);border:1px solid rgba(255,255,255,.08);color:#FFE6EE;font-family:'Inter',system-ui,sans-serif;font-size:12px;box-sizing:border-box">
+        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#FF7A3D;letter-spacing:.04em;margin-bottom:6px">Project URL</div>
+        <input id="sb-url-inp" type="text" placeholder="https://xxxxxxxxxxxx.supabase.co" value="${e(S.sbUrl)}" style="width:100%;padding:10px 12px;background:rgba(18,15,13,.6);border:1px solid rgba(243,237,231,.08);color:#F3EDE7;font-family:'Inter',system-ui,sans-serif;font-size:12px;box-sizing:border-box">
       </div>
       <div style="margin-bottom:20px">
-        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#FF0044;letter-spacing:.04em;margin-bottom:6px">Anon public key</div>
-        <input id="sb-key-inp" type="password" placeholder="eyJhbGciOi..." value="${e(S.sbKey)}" style="width:100%;padding:10px 12px;background:rgba(6,0,15,.6);border:1px solid rgba(255,255,255,.08);color:#FFE6EE;font-family:'Inter',system-ui,sans-serif;font-size:12px;box-sizing:border-box">
+        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#FF7A3D;letter-spacing:.04em;margin-bottom:6px">Anon public key</div>
+        <input id="sb-key-inp" type="password" placeholder="eyJhbGciOi..." value="${e(S.sbKey)}" style="width:100%;padding:10px 12px;background:rgba(18,15,13,.6);border:1px solid rgba(243,237,231,.08);color:#F3EDE7;font-family:'Inter',system-ui,sans-serif;font-size:12px;box-sizing:border-box">
       </div>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <button onclick="saveSbConfig()" style="padding:12px 24px;background:rgba(255,255,255,.08);border:1.5px solid #FF0044;color:#FFE6EE;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;;">▸ Conectar</button>
-        <button onclick="setView('dashboard')" style="padding:12px 18px;background:transparent;border:1px solid rgba(180,140,200,.25);color:#A98FB8;font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.12em;">Fechar</button>
-        ${S.sbUrl?`<button onclick="disconnectSb()" style="padding:12px 18px;background:transparent;border:1px solid rgba(255,255,255,.08);color:#B080A0;font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.1em;">Desconectar</button>`:''}
+        <button onclick="saveSbConfig()" style="padding:12px 24px;background:rgba(243,237,231,.08);border:1.5px solid #FF7A3D;color:#F3EDE7;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;;">▸ Conectar</button>
+        <button onclick="setView('dashboard')" style="padding:12px 18px;background:transparent;border:1px solid rgba(179,167,156,.25);color:#B3A79C;font-family:'Inter',system-ui,sans-serif;font-size:12px;letter-spacing:.12em;">Fechar</button>
+        ${S.sbUrl?`<button onclick="disconnectSb()" style="padding:12px 18px;background:transparent;border:1px solid rgba(243,237,231,.08);color:#B3A79C;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.1em;">Desconectar</button>`:''}
       </div>
-      <div style="margin-top:16px;padding:12px;border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px">
+      <div style="margin-top:16px;padding:12px;border:1px solid rgba(243,237,231,.06);display:flex;align-items:center;gap:10px">
         <div style="width:8px;height:8px;border-radius:50%;background:${sbInfo.dot};flex-shrink:0"></div>
         <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:${sbInfo.dot};letter-spacing:.12em;">${sbInfo.label||'não configurado'}</div>
       </div>
     </div>
   </div>
-  <div style="border:1px solid rgba(255,255,255,.08);padding:16px;font-size:12px;color:#B080A0;line-height:1.7">
-    <b style="color:#A98FB8">Por que Supabase?</b> O plano gratuito suporta 500MB de banco de dados e requests ilimitados — mais do que suficiente para anos de sessões de estudo. Seus dados ficam na nuvem e aparecem em qualquer dispositivo. Sem o Supabase, os dados ficam só no navegador e podem ser perdidos ao limpar o cache.
+  <div style="border:1px solid rgba(243,237,231,.08);padding:16px;font-size:12px;color:#B3A79C;line-height:1.7">
+    <b style="color:#B3A79C">Por que Supabase?</b> O plano gratuito suporta 500MB de banco de dados e requests ilimitados — mais do que suficiente para anos de sessões de estudo. Seus dados ficam na nuvem e aparecem em qualquer dispositivo. Sem o Supabase, os dados ficam só no navegador e podem ser perdidos ao limpar o cache.
   </div>
 </div>`;}
 
 function buildFooter(){
-  return`<div style="margin-top:40px;padding-top:16px;padding-bottom:80px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;letter-spacing:.04em;flex-wrap:wrap;gap:10px">
-  <span>STUDY_TRACKER // ${S.sessions.length} sessões registradas${S.pending.length>0&&S.sbUrl?` <span style="color:#FFB400" title="${e(S.sbError||'aguardando conexão')}">· ⟳ ${S.pending.length} ${S.pending.length===1?'alteração pendente':'alterações pendentes'} de envio</span>`:''}</span>
+  return`<div style="margin-top:40px;padding-top:16px;padding-bottom:80px;border-top:1px solid rgba(243,237,231,.08);display:flex;justify-content:space-between;align-items:center;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;letter-spacing:.04em;flex-wrap:wrap;gap:10px">
+  <span>STUDY_TRACKER // ${S.sessions.length} sessões registradas${S.pending.length>0&&S.sbUrl?` <span style="color:#EBC55F" title="${e(S.sbError||'aguardando conexão')}">· ⟳ ${S.pending.length} ${S.pending.length===1?'alteração pendente':'alterações pendentes'} de envio</span>`:''}</span>
   <div style="display:flex;gap:8px">
-    <button onclick="setView('setup')" style="padding:5px 12px;background:${sbOk()?'rgba(57,255,122,.08)':'transparent'};border:1px solid ${sbOk()?'rgba(57,255,122,.4)':'rgba(255,255,255,.08)'};color:${sbOk()?'#39FF7A':'#B080A0'};font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;" title="${sbOk()?'Supabase conectado — clique para gerenciar':'Configurar armazenamento em nuvem'}">${sbOk()?'⚙ Configurações · nuvem ativa':'⚙ Configurações'}</button>
-    <button onclick="importData()" style="padding:5px 12px;background:transparent;border:1px solid rgba(255,255,255,.08);color:#B080A0;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;">↑ IMPORTAR</button>
-    <button onclick="exportData()" style="padding:5px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,0,68,.3);color:#A98FB8;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;">↓ EXPORTAR JSON</button>
-    <button onclick="clearAll()" style="padding:5px 12px;background:transparent;border:1px solid rgba(255,255,255,.08);color:#A994B5;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;" title="Requer digitar LIMPAR para confirmar">Limpar tudo</button>
+    <button onclick="setView('setup')" style="padding:5px 12px;background:${sbOk()?'rgba(123,200,164,.08)':'transparent'};border:1px solid ${sbOk()?'rgba(123,200,164,.4)':'rgba(243,237,231,.08)'};color:${sbOk()?'#7BC8A4':'#B3A79C'};font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;" title="${sbOk()?'Supabase conectado — clique para gerenciar':'Configurar armazenamento em nuvem'}">${sbOk()?'⚙ Configurações · nuvem ativa':'⚙ Configurações'}</button>
+    <button onclick="importData()" style="padding:5px 12px;background:transparent;border:1px solid rgba(243,237,231,.08);color:#B3A79C;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;">↑ IMPORTAR</button>
+    <button onclick="exportData()" style="padding:5px 12px;background:rgba(243,237,231,.08);border:1px solid rgba(255,122,61,.3);color:#B3A79C;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;">↓ EXPORTAR JSON</button>
+    <button onclick="clearAll()" style="padding:5px 12px;background:transparent;border:1px solid rgba(243,237,231,.08);color:#B3A79C;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;" title="Requer digitar LIMPAR para confirmar">Limpar tudo</button>
   </div>
 </div>`;
 }
@@ -1454,6 +1601,7 @@ function render(){
 function flash(msg){S.flash=true;S.flashMsg=msg;render();setTimeout(()=>{S.flash=false;S.flashMsg='';render();},2400);}
 
 // ─── ACTIONS ──────────────────────────────────────────────────────────────────
+function regar(disc){S.editId=null;S.form={...S.form,block:'Revisão',discipline:disc,date:todayISO()};setView('session');}
 function setView(v){S.view=v;S.flash=false;render();window.scrollTo(0,0)}
 function toggleTimer(){S.timerOpen=!S.timerOpen;render()}
 function setForm(k,v){S.form={...S.form,[k]:v};render()}
@@ -1474,7 +1622,7 @@ function updatePctDisplay(){
   const st=statusFor(pct/100,true);
   const el=document.getElementById('live-pct');
   const lb=document.getElementById('live-pct-label');
-  if(el){ el.textContent=pct+'%'; el.style.color=st.color; el.style.textShadow='0 0 18px '+st.color+'cc'; }
+  if(el){ el.textContent=pct+'%'; el.style.color=st.color;  }
   if(lb){ lb.textContent=st.label; lb.style.color=st.color; }
   updateLiqDisplay();
 }
@@ -1498,8 +1646,8 @@ function errSummary(f){
   const q=parseInt(f.questions,10)||0,c=Math.min(parseInt(f.correct,10)||0,q),b=parseInt(f.blank,10)||0,w=Math.max(0,q-c-b);
   const ec=errNums(f.errCounts);const tot=ec?Object.values(ec).reduce((a,v)=>a+v,0):0;
   if(q<=0)return'Disponível quando houver questões resolvidas.';
-  if(tot>w)return`<span style="color:#FF0044">${tot} erros classificados, mas o contador tem ${w} erradas. Corrija antes de salvar.</span>`;
-  return`${tot} de ${w} erradas classificadas${ec?' · principal: <b style="color:#FFE6EE">'+e(errMain(ec))+'</b>':''}`;
+  if(tot>w)return`<span style="color:#EF5A57">${tot} erros classificados, mas o contador tem ${w} erradas. Corrija antes de salvar.</span>`;
+  return`${tot} de ${w} erradas classificadas${ec?' · principal: <b style="color:#F3EDE7">'+e(errMain(ec))+'</b>':''}`;
 }
 function setErrSilent(t,v){
   S.form={...S.form,errCounts:{...(S.form.errCounts||{}),[t]:v}};
@@ -1511,9 +1659,9 @@ function confSummary(f){
   const q=parseInt(f.questions,10)||0,c=Math.min(parseInt(f.correct,10)||0,q),b=parseInt(f.blank,10)||0;
   const sc=cf.cc+cf.dc+cf.xc,se=cf.ce+cf.de+cf.xe,err=Math.max(0,q-c-b);
   let warn='';
-  if(q>0&&(sc!==c||se!==err))warn=`<div style="color:#FFB400">A grade soma ${sc} certas e ${se} erradas; o contador tem ${c} certas e ${err} erradas. Confira antes de salvar.</div>`;
+  if(q>0&&(sc!==c||se!==err))warn=`<div style="color:#EBC55F">A grade soma ${sc} certas e ${se} erradas; o contador tem ${c} certas e ${err} erradas. Confira antes de salvar.</div>`;
   const sim=confSim(cf,q>0?q:sc+se);
-  return warn+(sim?`Responder tudo: <b style="color:#FFE6EE">${liqLabel(sim.tudo)}</b> · branco no chute: <b style="color:#FFE6EE">${liqLabel(sim.semChute)}</b> · branco em dúvida e chute: <b style="color:#FFE6EE">${liqLabel(sim.soCerteza)}</b>`:'');
+  return warn+(sim?`Responder tudo: <b style="color:#F3EDE7">${liqLabel(sim.tudo)}</b> · branco no chute: <b style="color:#F3EDE7">${liqLabel(sim.semChute)}</b> · branco em dúvida e chute: <b style="color:#F3EDE7">${liqLabel(sim.soCerteza)}</b>`:'');
 }
 function setConfSilent(k,v){
   S.form={...S.form,conf:{...(S.form.conf||emptyConf()),[k]:v}};
@@ -1684,32 +1832,32 @@ function buildTimer(){
   const paused = t.active && t.paused;
   const idle = !t.active;
 
-  const color = running ? '#39FF7A' : paused ? '#FFB400' : '#FF0044';
+  const color = running ? '#7BC8A4' : paused ? '#EBC55F' : '#FF7A3D';
   const label = running ? 'Em foco' : paused ? 'Pausado' : 'Pronto';
 
   if(!S.timerOpen){
-    return `<button id="timer-widget" class="timer-pill" onclick="toggleTimer()" title="Abrir o Pomodoro" style="position:fixed;bottom:20px;right:20px;z-index:1000;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(15,6,23,0.95);border:1px solid ${color};font-family:'Inter',system-ui,sans-serif;font-size:12px;color:${color}">
+    return `<button id="timer-widget" class="timer-pill" onclick="toggleTimer()" title="Abrir o Pomodoro" style="position:fixed;bottom:20px;right:20px;z-index:1000;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(27,23,20,0.95);border:1px solid ${color};font-family:'Inter',system-ui,sans-serif;font-size:12px;color:${color}">
       <span style="width:8px;height:8px;border-radius:50%;background:${color};${running?'animation:pulseGlow 1.6s infinite':''}"></span>
-      ${idle?'<span class="pill-txt">Pomodoro</span>':`<span id="timer-display" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px">${S.timerDisplay}</span><span style="font-size:11px;color:#C7AFCF">${paused?'pausado':'em foco'}</span>`}
+      ${idle?'<span class="pill-txt">Pomodoro</span>':`<span id="timer-display" style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:16px">${S.timerDisplay}</span><span style="font-size:11px;color:#DDD3C9">${paused?'pausado':'em foco'}</span>`}
     </button>`;
   }
-  return `<div id="timer-widget" class="timer-open" style="position:fixed;bottom:20px;right:20px;z-index:1000;background:rgba(15,6,23,0.95);border:1px solid ${color};backdrop-filter:blur(8px);padding:14px 18px;font-family:'Inter',system-ui,sans-serif;min-width:260px">
+  return `<div id="timer-widget" class="timer-open" style="position:fixed;bottom:20px;right:20px;z-index:1000;background:rgba(27,23,20,0.95);border:1px solid ${color};backdrop-filter:blur(8px);padding:14px 18px;font-family:'Inter',system-ui,sans-serif;min-width:260px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:12px">
       <div style="display:flex;align-items:center;gap:8px">
         <span style="width:8px;height:8px;border-radius:50%;background:${color};${running?'animation:pulseGlow 1.6s infinite':''}"></span>
         <span style="font-size:11px;color:${color};letter-spacing:.04em;">${label}</span>
       </div>
-      <button onclick="toggleTimer()" aria-label="Recolher o Pomodoro" title="Recolher" style="background:transparent;border:none;color:#C7AFCF;font-size:18px;line-height:1;padding:0 2px">×</button>
+      <button onclick="toggleTimer()" aria-label="Recolher o Pomodoro" title="Recolher" style="background:transparent;border:none;color:#DDD3C9;font-size:18px;line-height:1;padding:0 2px">×</button>
     </div>
-    <div id="timer-display" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;color:${color};letter-spacing:.05em;text-align:center;margin-bottom:12px">${S.timerDisplay}</div>
+    <div id="timer-display" style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:32px;color:${color};letter-spacing:.05em;text-align:center;margin-bottom:12px">${S.timerDisplay}</div>
     <div style="display:flex;gap:6px;justify-content:center">
-      ${idle ? `<button onclick="timerStart()" style="flex:1;padding:8px 14px;background:rgba(57,255,122,0.12);border:1px solid #39FF7A;color:#39FF7A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:10px;letter-spacing:.04em;;cursor:pointer">▶ INICIAR</button>` : ''}
-      ${running ? `<button onclick="timerPause()" style="flex:1;padding:8px 12px;background:rgba(255,180,0,0.12);border:1px solid #FFB400;color:#FFB400;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:10px;letter-spacing:.04em;;cursor:pointer">⏸ PAUSAR</button>` : ''}
-      ${paused ? `<button onclick="timerResume()" style="flex:1;padding:8px 12px;background:rgba(57,255,122,0.12);border:1px solid #39FF7A;color:#39FF7A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:10px;letter-spacing:.04em;;cursor:pointer">▶ RETOMAR</button>` : ''}
-      ${t.active ? `<button onclick="timerStop()" style="flex:1;padding:8px 12px;background:rgba(255,255,255,.08);border:1px solid #FF0044;color:#FF0044;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:10px;letter-spacing:.04em;;cursor:pointer">⏹ FINALIZAR</button>` : ''}
+      ${idle ? `<button onclick="timerStart()" style="flex:1;padding:8px 14px;background:rgba(123,200,164,0.12);border:1px solid #7BC8A4;color:#7BC8A4;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:10px;letter-spacing:.04em;;cursor:pointer">▶ INICIAR</button>` : ''}
+      ${running ? `<button onclick="timerPause()" style="flex:1;padding:8px 12px;background:rgba(235,197,95,0.12);border:1px solid #EBC55F;color:#EBC55F;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:10px;letter-spacing:.04em;;cursor:pointer">⏸ PAUSAR</button>` : ''}
+      ${paused ? `<button onclick="timerResume()" style="flex:1;padding:8px 12px;background:rgba(123,200,164,0.12);border:1px solid #7BC8A4;color:#7BC8A4;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:10px;letter-spacing:.04em;;cursor:pointer">▶ RETOMAR</button>` : ''}
+      ${t.active ? `<button onclick="timerStop()" style="flex:1;padding:8px 12px;background:rgba(243,237,231,.08);border:1px solid #FF7A3D;color:#FF7A3D;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:10px;letter-spacing:.04em;;cursor:pointer">⏹ FINALIZAR</button>` : ''}
     </div>
-    ${t.active && !t.paused ? `<div style="margin-top:10px;font-size:11px;color:#A994B5;text-align:center;letter-spacing:.1em">Pausa em distrações = horas líquidas</div>` : ''}
-    ${t.active ? '' : `<div style="margin-top:10px;font-size:11px;color:#A994B5;text-align:center;letter-spacing:.1em">Conte só o tempo de foco real</div>`}
+    ${t.active && !t.paused ? `<div style="margin-top:10px;font-size:11px;color:#B3A79C;text-align:center;letter-spacing:.1em">Pausa em distrações = horas líquidas</div>` : ''}
+    ${t.active ? '' : `<div style="margin-top:10px;font-size:11px;color:#B3A79C;text-align:center;letter-spacing:.1em">Conte só o tempo de foco real</div>`}
   </div>`;
 }
 

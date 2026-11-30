@@ -1,5 +1,5 @@
 // Study Tracker PWA: Service Worker v5
-const VERSION    = 'st-v15-erros-por-tipo';
+const VERSION    = 'st-v18-revisao';
 const CACHE_NAME = 'study-tracker-' + VERSION;
 const APP_FILES  = [
   './',
@@ -10,7 +10,7 @@ const APP_FILES  = [
   './icon-192.png',
   './icon-512.png',
 ];
-const FONT_URL = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap';
+const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
 
 // Instala, baixa todos os arquivos e ativa imediatamente
 self.addEventListener('install', e => {
