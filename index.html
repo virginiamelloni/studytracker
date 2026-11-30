@@ -182,7 +182,7 @@ let S = {
   trail:{},trailOpen:{roteiro:true},trailFilter:'pendentes',trailCloud:'',
   form:{
     date: todayISO(), block: defaultBlock(), discipline: 'Direito Constitucional',
-    hours: '', questions: '', correct: '', blank: '', errorType: '', notes: ''
+    hours: '', questions: '', correct: '', blank: '', conf: emptyConf(), errorType: '', notes: ''
   }
 };
 
@@ -197,6 +197,16 @@ function fmtLong(iso){if(!iso)return'—';const[y,m,d]=iso.split('-');return d+'
 function todayStamp(){const n=new Date();return n.getDate().toString().padStart(2,'0')+' '+MONTHS[n.getMonth()]+' '+n.getFullYear()}
 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
+// Placar por confiança: certas (c) e erradas (e) com certeza, dúvida e chute.
+const CONF_KEYS=['cc','ce','dc','de','xc','xe'];
+function emptyConf(){return{cc:'',ce:'',dc:'',de:'',xc:'',xe:''};}
+function confNums(o){const r={};let any=false;for(const k of CONF_KEYS){const v=parseInt(o&&o[k],10);r[k]=isNaN(v)||v<0?0:v;if(r[k]>0)any=true;}return any?r:null;}
+function confToForm(o){const r=emptyConf();if(o)for(const k of CONF_KEYS)if(o[k])r[k]=String(o[k]);return r;}
+// Líquido (em % do total de itens) em três estratégias: responder tudo, branco no chute, branco em dúvida e chute.
+function confSim(cf,q){if(!cf||!(q>0))return null;return{
+  tudo:(cf.cc+cf.dc+cf.xc-cf.ce-cf.de-cf.xe)/q,
+  semChute:(cf.cc+cf.dc-cf.ce-cf.de)/q,
+  soCerteza:(cf.cc-cf.ce)/q};}
 // Regra Cebraspe: cada item errado anula um certo; item em branco não pontua.
 // Líquido = (certas - erradas) / total, com erradas = total - certas - brancos.
 function liqRate(q,c,b){q=+q||0;c=+c||0;b=+b||0;if(q<=0)return null;const err=Math.max(0,q-c-b);return (c-err)/q;}
@@ -313,10 +323,11 @@ function importData(){
 // ─── SUPABASE ─────────────────────────────────────────────────────────────────
 function sbOk(){return S.sbStatus==='connected';}
 function sbHdr(x={}){return{'Content-Type':'application/json','apikey':S.sbKey,'Authorization':'Bearer '+S.sbKey,...x};}
-function dbToS(r){const q=+r.questions||0;return{id:r.id,date:r.date,block:r.block||'',discipline:r.discipline||'',hours:+r.hours||0,questions:q,correct:+r.correct||0,errorType:q>0?(r.error_type||''):'',notes:r.notes||'',blank:(r.blank==null?undefined:+r.blank||0)};}
-function sToDB(s){return{id:s.id,date:s.date,block:s.block,discipline:s.discipline,hours:s.hours,questions:s.questions,correct:s.correct,error_type:s.errorType,notes:s.notes,blank:s.blank||0};}
-function blankMissingCol(err){return /blank/i.test(String(err&&err.message||err))&&/PGRST204|42703|column|schema cache/i.test(String(err&&err.message||err));}
-const BLANK_SQL=`alter table sessions add column if not exists blank integer default 0;`;
+function dbToS(r){const q=+r.questions||0;return{id:r.id,date:r.date,block:r.block||'',discipline:r.discipline||'',hours:+r.hours||0,questions:q,correct:+r.correct||0,errorType:q>0?(r.error_type||''):'',notes:r.notes||'',blank:(r.blank==null?undefined:+r.blank||0),conf:(r.conf===undefined?undefined:(r.conf?confNums(r.conf):null))};}
+function sToDB(s){return{id:s.id,date:s.date,block:s.block,discipline:s.discipline,hours:s.hours,questions:s.questions,correct:s.correct,error_type:s.errorType,notes:s.notes,blank:s.blank||0,conf:s.conf||null};}
+function blankMissingCol(err){return /blank|conf/i.test(String(err&&err.message||err))&&/PGRST204|42703|column|schema cache/i.test(String(err&&err.message||err));}
+const BLANK_SQL=`alter table sessions add column if not exists blank integer default 0;
+alter table sessions add column if not exists conf jsonb;`;
 async function sbReq(path,opts={}){
   const r=await fetch(S.sbUrl+'/rest/v1/'+path,{...opts,headers:sbHdr(opts.headers||{})});
   if(!r.ok){const t=await r.text();throw new Error(r.status+': '+t);}
@@ -335,9 +346,9 @@ async function flushPending(){
       if(op.op==='upsert'){
         // Sem a coluna blank no Supabase, envia sem ela; o número de brancos fica guardado neste aparelho
         const row=sToDB(op.s);
-        if(S.blankCloud==='missing')delete row.blank;
+        if(S.blankCloud==='missing'){delete row.blank;delete row.conf;}
         try{await sbReq('sessions',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});}
-        catch(err){if(!blankMissingCol(err))throw err;S.blankCloud='missing';delete row.blank;await sbReq('sessions',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});}
+        catch(err){if(!blankMissingCol(err))throw err;S.blankCloud='missing';delete row.blank;delete row.conf;await sbReq('sessions',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});}
       }else if(op.op==='delete'){
         await sbReq('sessions?id=eq.'+op.id,{method:'DELETE'});
       }else if(op.op==='deleteAll'){
@@ -362,10 +373,13 @@ async function connectSb(){
     await flushPending();
     const r=await sbReq('sessions?select=*&order=id.desc');
     const rawRemote=await r.json();
-    if(rawRemote.length>0&&!('blank' in rawRemote[0]))S.blankCloud='missing';
+    if(rawRemote.length>0&&!('blank' in rawRemote[0]&&'conf' in rawRemote[0]))S.blankCloud='missing';
     const localById=new Map(S.sessions.map(s=>[s.id,s]));
     // Se a nuvem ainda não guarda os brancos, preserva o valor local da mesma sessão
-    const remote=rawRemote.map(dbToS).map(s=>s.blank===undefined?{...s,blank:(localById.get(s.id)||{}).blank||0}:s);
+    const remote=rawRemote.map(dbToS).map(s=>{const l=localById.get(s.id)||{};
+      if(s.blank===undefined)s={...s,blank:l.blank||0};
+      if(s.conf===undefined)s={...s,conf:l.conf||null};
+      return s;});
     // Alterações ainda pendentes prevalecem sobre a cópia da nuvem
     const byId=new Map(remote.map(s=>[s.id,s]));
     for(const p of S.pending){
@@ -580,24 +594,40 @@ function computed(){
   const targetH = dExam !== null ? Math.round(WEEKLY_TARGET_H/7*dExam) : null;
   const forecast = { dExam, avgDailyH: +avgDailyH.toFixed(2), avgWeeklyH, targetH, projectedH, projectedQ, totalQAll, avgQperH };
 
+  // ─── ESTRATÉGIA DE BRANCO (placar por confiança) ──────────────────────────
+  const confStrat = getDiscs().map(d => {
+    const ds = evSessions.filter(x => x.discipline === d.name && x.conf && x.questions > 0);
+    if (ds.length === 0) return null;
+    const cf = {}; for (const k of CONF_KEYS) cf[k] = ds.reduce((a,x) => a+(x.conf[k]||0), 0);
+    const q = ds.reduce((a,x) => a+x.questions, 0);
+    const sim = confSim(cf, q);
+    const opts = [['Responder tudo', sim.tudo], ['Branco no chute', sim.semChute], ['Branco em dúvida e chute', sim.soCerteza]];
+    const best = opts.reduce((m,o) => o[1] > m[1] + 1e-9 ? o : m);
+    const rate = (c,e) => (c+e) > 0 ? Math.round(c/(c+e)*100)+'%' : '—';
+    return { name: d.name, color: d.color, q, n: ds.length, cf, sim, best: best[0],
+      rC: rate(cf.cc,cf.ce), rD: rate(cf.dc,cf.de), rX: rate(cf.xc,cf.xe) };
+  }).filter(Boolean);
+
   // ─── RANKING POR PRIORIDADE (menor acerto primeiro) ───────────────────────
   const priority = getDiscs().map(d => {
     const ds = sessions.filter(x => x.discipline === d.name);
     const tq = ds.reduce((a,x) => a+x.questions, 0);
     const tc = ds.reduce((a,x) => a+x.correct, 0);
-    const acc = tq > 0 ? tc/tq : -1;
-    const st = statusFor(acc, tq > 0);
+    const tb = ds.reduce((a,x) => a+(x.blank||0), 0);
+    const acc = tq > 0 ? tc/tq : null;
+    const liq = liqRate(tq, tc, tb);
+    const st = statusFor(acc||0, tq > 0);
     const th = ds.reduce((a,x) => a+x.hours, 0);
-    return { name: d.name, short: d.short || d.name.slice(0,8), color: d.color, acc, accLabel: tq > 0 ? Math.round(acc*100)+'%' : '—', st, tq, th: +th.toFixed(1) };
+    return { name: d.name, short: d.short || d.name.slice(0,8), color: d.color, acc, liq, accLabel: tq > 0 ? Math.round(acc*100)+'%' : '—', liqLabel: liqLabel(liq), st, tq, th: +th.toFixed(1) };
   }).sort((a,b) => {
-    // Não iniciado vai pro topo, depois menor acerto
-    if (a.acc < 0 && b.acc >= 0) return -1;
-    if (b.acc < 0 && a.acc >= 0) return 1;
-    if (a.acc < 0 && b.acc < 0) return 0;
-    return a.acc - b.acc;
+    // Não iniciado vai pro topo; depois, menor líquido Cebraspe (pode ser negativo)
+    if (a.liq == null && b.liq != null) return -1;
+    if (b.liq == null && a.liq != null) return 1;
+    if (a.liq == null && b.liq == null) return 0;
+    return a.liq - b.liq;
   });
 
-  return{streak,studyDays,totalHours,xp,level,xpInLevel,heatmap,avgH,spaced,srDate,skillMap,hist,discBars,daily14,errBars,maxErr,fpct,fpctSt,fcOverflow,fbOverflow,fliq,canSave,saveHint,fh,fq:isNaN(fq)?'':fq,fc:isNaN(fc)?'':fc,weekHours,weekDaysStudied,weekDaysDots,evRangeLabel,trend,forecast,priority};
+  return{streak,studyDays,totalHours,xp,level,xpInLevel,heatmap,avgH,spaced,srDate,skillMap,hist,discBars,daily14,errBars,maxErr,fpct,fpctSt,fcOverflow,fbOverflow,fliq,canSave,saveHint,fh,fq:isNaN(fq)?'':fq,fc:isNaN(fc)?'':fc,weekHours,weekDaysStudied,weekDaysDots,evRangeLabel,trend,forecast,priority,confStrat};
 }
 
 // ─── VISUAL HELPERS ───────────────────────────────────────────────────────────
@@ -889,6 +919,20 @@ function buildSession(c){
             </div>
           </div>
         </div>
+        <div style="grid-column:1/-1;border:1px solid rgba(255,255,255,.08);background:rgba(6,0,15,.6);padding:18px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:6px">
+            ${lbl('Placar por confiança')}
+            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;letter-spacing:.04em">Opcional; alimenta a análise de estratégia de branco</div>
+          </div>
+          <div style="display:grid;grid-template-columns:90px 1fr 1fr;gap:8px;align-items:center;max-width:420px">
+            <div></div><div style="font-size:11px;color:#B080A0;text-align:center">Certas</div><div style="font-size:11px;color:#B080A0;text-align:center">Erradas</div>
+            ${[['Certeza','cc','ce'],['Dúvida','dc','de'],['Chute','xc','xe']].map(([l,kc,ke])=>`
+            <div style="font-size:12px;color:#C7AFCF">${l}</div>
+            <input type="number" min="0" placeholder="0" value="${e((f.conf||{})[kc]||'')}" oninput="setConfSilent('${kc}',this.value)" style="width:100%;padding:8px;text-align:center;font-weight:700;font-size:15px">
+            <input type="number" min="0" placeholder="0" value="${e((f.conf||{})[ke]||'')}" oninput="setConfSilent('${ke}',this.value)" style="width:100%;padding:8px;text-align:center;font-weight:700;font-size:15px">`).join('')}
+          </div>
+          <div id="conf-summary" style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#C7AFCF;margin-top:12px;line-height:1.6">${confSummary(S.form)}</div>
+        </div>
         <div style="grid-column:1/-1">
           ${lbl('Notas / Tópicos com Erro')}
           <textarea placeholder="Artigos, súmulas, pegadinhas, padrão de erro para revisão espaçada..." data-field="notes" onchange="setForm('notes',this.value)" rows="4" style="width:100%;padding:12px">${e(f.notes)}</textarea>
@@ -1006,6 +1050,31 @@ function buildEvolucao(c){
       ${[['#39FF7A','>70% Consolidada'],['#FFB400','40-70% Atenção'],['#FF0044','<40% Gap Crítico']].map(([c,l])=>`<span style="font-size:11px;color:${c};font-family:'Inter',system-ui,sans-serif">◉ ${l}</span>`).join('')}
     </div>
   </div>
+  <div style="${card('margin-bottom:16px')}">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+      <div>${sectionTag('// blank strategy')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#FFE6EE">Estratégia de branco</h2></div>
+      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0">líquido Cebraspe em cada estratégia, só nas sessões com placar por confiança</div>
+    </div>
+    ${c.confStrat.length===0?`<div style="padding:16px;text-align:center;color:#A994B5;font-style:italic">Preencha o placar por confiança ao registrar as sessões para ver esta análise.</div>`:
+    `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#C7AFCF">
+      <thead><tr style="color:#B080A0;font-size:11px;text-align:right">
+        <th style="text-align:left;padding:6px 8px;font-weight:500">Disciplina</th>
+        <th style="padding:6px 8px;font-weight:500" title="Acerto quando respondeu com certeza">Certeza</th>
+        <th style="padding:6px 8px;font-weight:500" title="Acerto quando respondeu com dúvida">Dúvida</th>
+        <th style="padding:6px 8px;font-weight:500" title="Acerto quando chutou">Chute</th>
+        <th style="padding:6px 8px;font-weight:500">Responder tudo</th>
+        <th style="padding:6px 8px;font-weight:500">Branco no chute</th>
+        <th style="padding:6px 8px;font-weight:500">Branco em dúvida e chute</th>
+      </tr></thead>
+      <tbody>${c.confStrat.map(r=>{
+        const cell=(v,lab)=>`<td style="padding:8px;text-align:right;font-weight:${r.best===lab?'700':'400'};color:${r.best===lab?'#39FF7A':'#C7AFCF'}">${liqLabel(v)}</td>`;
+        return `<tr style="border-top:1px solid rgba(255,255,255,.08)">
+          <td style="padding:8px;color:#FFE6EE"><span style="display:inline-block;width:6px;height:6px;background:${r.color};margin-right:6px"></span>${e(r.name)}<div style="font-size:10px;color:#A994B5">${r.q} itens · ${r.n} sessão(ões)</div></td>
+          <td style="padding:8px;text-align:right">${r.rC}</td><td style="padding:8px;text-align:right">${r.rD}</td><td style="padding:8px;text-align:right">${r.rX}</td>
+          ${cell(r.sim.tudo,'Responder tudo')}${cell(r.sim.semChute,'Branco no chute')}${cell(r.sim.soCerteza,'Branco em dúvida e chute')}
+        </tr>`;}).join('')}</tbody></table></div>
+    <div style="font-size:11px;color:#A994B5;margin-top:10px">Em verde, a estratégia que daria o maior líquido. Com poucos itens a diferença é ruído: espere pelo menos uns 100 itens por disciplina antes de mudar a forma de responder.</div>`}
+  </div>
   <div class="grid-2col" style="display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:16px">
     <div style="${card()}">
       <div style="margin-bottom:20px">${sectionTag('// last 14 days')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#FFE6EE">Horas diárias <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B080A0">verde = meta do dia atingida</span></h2></div>
@@ -1083,7 +1152,7 @@ function buildEvolucao(c){
     </div>
     <div style="${card()}">
       <div style="margin-bottom:18px">${sectionTag('// priority ranking')}<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#FFE6EE">Ranking de Prioridade</h2></div>
-      <div style="font-size:11px;color:#A994B5;margin-bottom:14px">Disciplinas com menor acerto primeiro — onde investir mais tempo.</div>
+      <div style="font-size:11px;color:#A994B5;margin-bottom:14px">Disciplinas com menor líquido Cebraspe primeiro: onde investir mais tempo.</div>
       ${c.priority.length===0?`<div style="color:#A994B5;font-style:italic;padding:16px;text-align:center">Sem dados</div>`:
       c.priority.map((p,i)=>{
         const rank = i+1;
@@ -1097,8 +1166,8 @@ function buildEvolucao(c){
             <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A994B5;margin-top:2px">${p.tq}q resolvidas — ${p.th}h estudadas</div>
           </div>
           <div style="text-align:right;flex-shrink:0">
-            <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:14px;color:${p.st.color};">${p.accLabel}</div>
-            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:${p.st.color};letter-spacing:.12em">${p.st.label}</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:14px;color:#FFE6EE;" title="Líquido Cebraspe">${p.tq>0?'líq. '+p.liqLabel:'—'}</div>
+            <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:${p.st.color};letter-spacing:.04em">${p.tq>0?'bruto '+p.accLabel+' · '+p.st.label:p.st.label}</div>
           </div>
         </div>`;
       }).join('')}
@@ -1250,7 +1319,7 @@ drop policy if exists "anon_all" on sessions;
 create policy "anon_all" on sessions
   for all to anon using (true) with check (true);
 
--- Itens em branco, para o líquido Cebraspe (se as sessões já funcionam, rode esta linha):
+-- Itens em branco e placar por confiança (se as sessões já funcionam, rode estas duas linhas):
 ${BLANK_SQL}
 
 -- Trilha de estudo (se as sessões já funcionam, rode só a partir daqui):
@@ -1265,7 +1334,7 @@ ${TRAIL_SQL}`;
   }[S.sbStatus]||{dot:'#A994B5',label:''};
 
   return`<div class="view-content">
-  ${S.sbUrl&&S.blankCloud==='missing'?`<div style="${card('margin-bottom:16px;border-color:rgba(255,180,0,.4)')}"><div style="font-size:13px;color:#FFB400;margin-bottom:8px">Os itens em branco estão salvos só neste aparelho. Para sincronizar com a nuvem, rode esta linha uma vez no SQL Editor do Supabase e recarregue a página:</div><div style="background:#06000F;border:1px solid rgba(255,255,255,.08);padding:12px;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A98FB8;white-space:pre;overflow-x:auto">${e(BLANK_SQL)}</div></div>`:''}
+  ${S.sbUrl&&S.blankCloud==='missing'?`<div style="${card('margin-bottom:16px;border-color:rgba(255,180,0,.4)')}"><div style="font-size:13px;color:#FFB400;margin-bottom:8px">Os itens em branco e o placar por confiança estão salvos só neste aparelho. Para sincronizar com a nuvem, rode estas linhas uma vez no SQL Editor do Supabase e recarregue a página:</div><div style="background:#06000F;border:1px solid rgba(255,255,255,.08);padding:12px;font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#A98FB8;white-space:pre;overflow-x:auto">${e(BLANK_SQL)}</div></div>`:''}
   <div style="margin-bottom:28px">
     ${sectionTag('// configuração de nuvem')}
     <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:#FFE6EE">Configurações</h1>
@@ -1402,6 +1471,21 @@ function updateLiqDisplay(){
   const el=document.getElementById('live-liq');const lb=document.getElementById('live-liq-label');
   if(el)el.textContent=liqLabel(v);
   if(lb)lb.textContent=liqDetail(S.form);
+  const cs=document.getElementById('conf-summary');if(cs)cs.innerHTML=confSummary(S.form);
+}
+function confSummary(f){
+  const cf=confNums(f.conf);
+  if(!cf)return'Preencha para ver o líquido em cada estratégia.';
+  const q=parseInt(f.questions,10)||0,c=Math.min(parseInt(f.correct,10)||0,q),b=parseInt(f.blank,10)||0;
+  const sc=cf.cc+cf.dc+cf.xc,se=cf.ce+cf.de+cf.xe,err=Math.max(0,q-c-b);
+  let warn='';
+  if(q>0&&(sc!==c||se!==err))warn=`<div style="color:#FFB400">A grade soma ${sc} certas e ${se} erradas; o contador tem ${c} certas e ${err} erradas. Confira antes de salvar.</div>`;
+  const sim=confSim(cf,q>0?q:sc+se);
+  return warn+(sim?`Responder tudo: <b style="color:#FFE6EE">${liqLabel(sim.tudo)}</b> · branco no chute: <b style="color:#FFE6EE">${liqLabel(sim.semChute)}</b> · branco em dúvida e chute: <b style="color:#FFE6EE">${liqLabel(sim.soCerteza)}</b>`:'');
+}
+function setConfSilent(k,v){
+  S.form={...S.form,conf:{...(S.form.conf||emptyConf()),[k]:v}};
+  const el=document.getElementById('conf-summary');if(el)el.innerHTML=confSummary(S.form);
 }
 function setFormBlankSilent(v){
   const q=parseInt(S.form.questions,10),c=parseInt(S.form.correct,10)||0,b=parseInt(v,10);
@@ -1431,9 +1515,9 @@ function saveSession(){
   const f=S.form;
   const hours=parseFloat(f.hours),questions=parseInt(f.questions,10)||0,correct=Math.min(parseInt(f.correct,10)||0,questions),blank=Math.min(parseInt(f.blank,10)||0,questions-correct);
   if(!f.date||isNaN(hours)||hours<=0)return;
-  const autoErr=(questions>0&&correct+blank===questions)?'Sem erros':(questions>0?(f.errorType||''):'');const sess={id:Date.now(),date:f.date,block:f.block,discipline:f.discipline,hours,questions,correct,blank,errorType:autoErr,notes:f.notes||''};
+  const autoErr=(questions>0&&correct+blank===questions)?'Sem erros':(questions>0?(f.errorType||''):'');const sess={id:Date.now(),date:f.date,block:f.block,discipline:f.discipline,hours,questions,correct,blank,conf:confNums(f.conf),errorType:autoErr,notes:f.notes||''};
   S.sessions=[sess,...S.sessions];
-  S.form={date:todayISO(),block:f.block,discipline:f.discipline||getDiscs()[0]?.name||'',hours:'',questions:'',correct:'',blank:'',errorType:'',notes:''};
+  S.form={date:todayISO(),block:f.block,discipline:f.discipline||getDiscs()[0]?.name||'',hours:'',questions:'',correct:'',blank:'',conf:emptyConf(),errorType:'',notes:''};
   saveLocal();
   flash('▲ SESSÃO REGISTRADA +'+Math.round(hours*10)+' XP');
   queueOp({op:'upsert',s:sess});
@@ -1443,7 +1527,7 @@ function editSession(id){
   const sess=S.sessions.find(s=>s.id===id);
   if(!sess)return;
   S.editId=id;
-  S.form={date:sess.date,block:sess.block,discipline:sess.discipline,hours:String(sess.hours),questions:String(sess.questions),correct:String(sess.correct),blank:sess.blank?String(sess.blank):'',errorType:sess.errorType,notes:sess.notes};
+  S.form={date:sess.date,block:sess.block,discipline:sess.discipline,hours:String(sess.hours),questions:String(sess.questions),correct:String(sess.correct),blank:sess.blank?String(sess.blank):'',conf:confToForm(sess.conf),errorType:sess.errorType,notes:sess.notes};
   S.view='session';render();
 }
 
@@ -1453,10 +1537,10 @@ function updateSession(){
   if(!f.date||isNaN(hours)||hours<=0)return;
   const eid=S.editId;
   const existing=S.sessions.find(s=>s.id===eid)||{};
-  const autoErrU=(questions>0&&correct+blank===questions)?'Sem erros':(questions>0?(f.errorType||''):'');const updated={...existing,date:f.date,block:f.block,discipline:f.discipline,hours,questions,correct,blank,errorType:autoErrU,notes:f.notes||''};
+  const autoErrU=(questions>0&&correct+blank===questions)?'Sem erros':(questions>0?(f.errorType||''):'');const updated={...existing,date:f.date,block:f.block,discipline:f.discipline,hours,questions,correct,blank,conf:confNums(f.conf),errorType:autoErrU,notes:f.notes||''};
   S.sessions=S.sessions.map(s=>s.id===eid?updated:s);
   S.editId=null;
-  S.form={date:todayISO(),block:defaultBlock(),discipline:S.form.discipline||getDiscs()[0]?.name||'',hours:'',questions:'',correct:'',blank:'',errorType:'',notes:''};
+  S.form={date:todayISO(),block:defaultBlock(),discipline:S.form.discipline||getDiscs()[0]?.name||'',hours:'',questions:'',correct:'',blank:'',conf:emptyConf(),errorType:'',notes:''};
   saveLocal();
   S.view='history';flash('Sessão atualizada');
   queueOp({op:'upsert',s:updated});
@@ -1464,7 +1548,7 @@ function updateSession(){
 
 function cancelEdit(){S.editId=null;resetForm();S.view='history';render()}
 function setUserName(v){S.userName=v;saveLocal();}
-function resetForm(){S.form={date:todayISO(),block:defaultBlock(),discipline:S.form.discipline,hours:'',questions:'',correct:'',blank:'',errorType:'',notes:''};S.flash=false;render()}
+function resetForm(){S.form={date:todayISO(),block:defaultBlock(),discipline:S.form.discipline,hours:'',questions:'',correct:'',blank:'',conf:emptyConf(),errorType:'',notes:''};S.flash=false;render()}
 function deleteSession(id){if(!confirm('Excluir esta sessão?'))return;S.sessions=S.sessions.filter(s=>s.id!==id);saveLocal();render();queueOp({op:'delete',id});}
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
