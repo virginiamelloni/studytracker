@@ -1,115 +1,68 @@
 // Gerado por tools/gerar_trilha.py a partir da trilha de estudo (documento no Claude). Não edite à mão.
-const TRILHA_GERADA_EM = "2026-11-30";
+const TRILHA_GERADA_EM = "2026-12-03";
 const TRILHA_URL = "https://claude.ai/artifact/Lzk3paFejEQVHp3YSwaFhB";
 const TRILHA = [
  {
   "key": "roteiro",
-  "title": "Roteiro do dia: Módulo 1 (30/11 a 22/12)",
+  "title": "Roteiro do dia: Módulo 1 (03 a 22/12)",
   "kind": "roteiro",
   "groups": [
    {
-    "title": "Semana 1 (30/11 a 06/12): bases legais, direitos do titular e poder público",
+    "title": "Semana 1 (03 a 09/12): bases legais, direitos do titular e poder público",
     "items": [
      {
-      "id": "rot-c116e29b",
-      "date": "2026-11-30",
-      "block": "Manhã",
-      "label": "Lei nº 9.784/1999 e Decreto-Lei nº 200/1967, arts. 4º, 5º e 19 a 26 (bloco inteiro)"
-     },
-     {
-      "id": "rot-7ffbce92",
-      "date": "2026-11-30",
-      "block": "Noite",
-      "label": "Base da discursiva 2: arts. 5º, II, 11 e 46; anote dispositivos e teses"
-     },
-     {
-      "id": "rot-4a06b212",
-      "date": "2026-12-01",
+      "id": "rot-215f50b4",
+      "date": "2026-12-03",
       "block": "Manhã",
       "label": "Lei nº 9.784/1999, arts. 1º a 30"
      },
      {
-      "id": "rot-2511da69",
-      "date": "2026-12-01",
+      "id": "rot-9f046770",
+      "date": "2026-12-03",
       "block": "Manhã",
-      "label": "20 min de fichamento da discursiva; depois, LGPD, arts. 7º a 11, com o Quadro 01 do Guia de legítimo interesse"
+      "label": "LGPD, arts. 1º a 11 (atenção aos arts. 4º e 5º), com o Quadro 01 do Guia de legítimo interesse"
      },
      {
-      "id": "rot-ef02bfff",
-      "date": "2026-12-01",
-      "block": "Almoço",
-      "label": "Guia orientativo da ANPD sobre legítimo interesse"
-     },
-     {
-      "id": "rot-816dfd9a",
-      "date": "2026-12-01",
+      "id": "rot-109319af",
+      "date": "2026-12-03",
       "block": "Noite",
-      "label": "25 itens: bases legais e dados sensíveis"
+      "label": "Base e fichamento da discursiva 2: arts. 5º, II, 11 e 46"
      },
      {
-      "id": "rot-5ed511bd",
-      "date": "2026-12-02",
+      "id": "rot-f501c1fe",
+      "date": "2026-12-04",
       "block": "Manhã",
       "label": "Lei nº 9.784/1999, arts. 31 a 49-G"
      },
      {
-      "id": "rot-a77a1549",
-      "date": "2026-12-02",
+      "id": "rot-9f7fdc25",
+      "date": "2026-12-04",
       "block": "Manhã",
       "label": "LGPD, arts. 12 a 22: anonimização, crianças, término do tratamento e direitos do titular"
      },
      {
-      "id": "rot-8c56807d",
-      "date": "2026-12-02",
-      "block": "Almoço",
-      "label": "Guia orientativo sobre agentes de tratamento e encarregado"
+      "id": "rot-55c974b4",
+      "date": "2026-12-05",
+      "block": "Sábado",
+      "label": "Discursiva 2 (14h): dados sensíveis em aplicativo de saúde; depois, 25 itens: bases legais e dados sensíveis"
      },
      {
-      "id": "rot-fcece744",
-      "date": "2026-12-03",
+      "id": "rot-c56bdb9e",
+      "date": "2026-12-06",
+      "block": "Manhã",
+      "label": "Hora extra (10h30): 25 itens do caderno ANPD 2 sobre a Lei nº 9.784/1999, arts. 1º a 49-G"
+     },
+     {
+      "id": "rot-d3675ff3",
+      "date": "2026-12-07",
       "block": "Manhã",
       "label": "Lei nº 9.784/1999, arts. 50 a 70"
      },
      {
-      "id": "rot-193c1839",
-      "date": "2026-12-03",
-      "block": "Manhã",
-      "label": "LGPD, arts. 23 a 45: poder público, transferência internacional, agentes e responsabilidade"
-     },
-     {
-      "id": "rot-9b4328ef",
-      "date": "2026-12-03",
-      "block": "Almoço",
-      "label": "Guia orientativo sobre tratamento pelo poder público"
-     },
-     {
-      "id": "rot-3bf87b25",
-      "date": "2026-12-03",
-      "block": "Noite",
-      "label": "25 itens: direitos, poder público e agentes"
-     },
-     {
-      "id": "rot-8206e747",
-      "date": "2026-12-04",
-      "block": "Manhã",
-      "label": "Decreto-Lei nº 200/1967 e 25 itens do caderno ANPD 2 (organização da administração)"
-     },
-     {
-      "id": "rot-9882a2de",
-      "date": "2026-12-05",
-      "block": "Sábado",
-      "label": "Discursiva 2 (14h): dados sensíveis em aplicativo de saúde; depois, 25 itens de Regulação (caderno ANPD 3)"
-     }
-    ]
-   },
-   {
-    "title": "Semana 2 (07 a 13/12): segurança, sanções e a ANPD",
-    "items": [
-     {
-      "id": "rot-6d3e86ad",
+      "id": "rot-0e38988f",
       "date": "2026-12-07",
       "block": "Manhã",
-      "label": "Lei nº 13.848/2019, arts. 1º a 21 (bloco inteiro)"
+      "label": "LGPD, arts. 23 a 45: poder público, transferência internacional, agentes e responsabilidade"
      },
      {
       "id": "rot-6d8ef47b",
@@ -118,10 +71,10 @@ const TRILHA = [
       "label": "Base da discursiva 3: arts. 18, 19, 20 e 41"
      },
      {
-      "id": "rot-af91ff48",
+      "id": "rot-f6e02c8f",
       "date": "2026-12-08",
       "block": "Manhã",
-      "label": "Lei nº 13.848/2019, arts. 22 a 35"
+      "label": "Decreto-Lei nº 200/1967, arts. 4º, 5º e 19 a 26"
      },
      {
       "id": "rot-aabaf997",
@@ -130,58 +83,57 @@ const TRILHA = [
       "label": "20 min de fichamento; depois, LGPD, arts. 46 a 51 e Res. CD/ANPD 15/2024 (incidentes)"
      },
      {
-      "id": "rot-5401228e",
-      "date": "2026-12-08",
-      "block": "Almoço",
-      "label": "Guia de segurança da informação para pequeno porte"
-     },
-     {
-      "id": "rot-330c1945",
+      "id": "rot-6354cc90",
       "date": "2026-12-08",
       "block": "Noite",
-      "label": "25 itens: segurança e incidentes"
+      "label": "25 itens: direitos, poder público e agentes"
      },
      {
-      "id": "rot-1d320426",
+      "id": "rot-b4ecf5b0",
       "date": "2026-12-09",
+      "block": "Manhã",
+      "label": "Lei nº 13.848/2019, arts. 1º a 21"
+     },
+     {
+      "id": "rot-7af6d584",
+      "date": "2026-12-09",
+      "block": "Manhã",
+      "label": "LGPD, arts. 52 a 54 (sanções) e 55-A a 58-B (ANPD e CNPD)"
+     },
+     {
+      "id": "rot-0693a140",
+      "date": "2026-12-09",
+      "block": "Noite",
+      "label": "Trilha da semana (19h às 20h30): Guia de tratamento pelo poder público e Guia de agentes de tratamento e encarregado"
+     }
+    ]
+   },
+   {
+    "title": "Semana 2 (10 a 16/12): segurança, sanções, a ANPD e o início do processo sancionador",
+    "items": [
+     {
+      "id": "rot-112f546a",
+      "date": "2026-12-10",
+      "block": "Manhã",
+      "label": "Lei nº 13.848/2019, arts. 22 a 35"
+     },
+     {
+      "id": "rot-fb21036e",
+      "date": "2026-12-10",
+      "block": "Manhã",
+      "label": "Res. CD/ANPD 18/2024 (encarregado) e 2/2022 (pequeno porte); LGPD, arts. 60 a 65"
+     },
+     {
+      "id": "rot-babc5a14",
+      "date": "2026-12-10",
+      "block": "Noite",
+      "label": "25 itens: segurança, incidentes e sanções"
+     },
+     {
+      "id": "rot-f9232d3a",
+      "date": "2026-12-11",
       "block": "Manhã",
       "label": "Lei nº 15.352/2026"
-     },
-     {
-      "id": "rot-6f15f13f",
-      "date": "2026-12-09",
-      "block": "Manhã",
-      "label": "Arts. 52 a 54 (sanções) e arts. 55-A a 58-B (ANPD e CNPD)"
-     },
-     {
-      "id": "rot-cca44718",
-      "date": "2026-12-09",
-      "block": "Almoço",
-      "label": "Glossário da ANPD e Guia de cookies"
-     },
-     {
-      "id": "rot-dadcbe05",
-      "date": "2026-12-10",
-      "block": "Manhã",
-      "label": "Lei nº 15.352/2026 (revisão) e 25 itens do caderno ANPD 3"
-     },
-     {
-      "id": "rot-6e4c854d",
-      "date": "2026-12-10",
-      "block": "Manhã",
-      "label": "Res. CD/ANPD 18/2024 (encarregado) e 2/2022 (pequeno porte); arts. 60 a 65"
-     },
-     {
-      "id": "rot-b9ecdd56",
-      "date": "2026-12-10",
-      "block": "Almoço",
-      "label": "Decreto nº 12.881/2026 e Res. CD/ANPD 33/2026 (estrutura)"
-     },
-     {
-      "id": "rot-c2bc5b99",
-      "date": "2026-12-10",
-      "block": "Noite",
-      "label": "25 itens: sanções e ANPD"
      },
      {
       "id": "rot-71bda3ef",
@@ -190,16 +142,17 @@ const TRILHA = [
       "label": "Decreto-Lei nº 200/1967 (revisão) e 25 itens do caderno ANPD 2"
      },
      {
-      "id": "rot-20addffe",
+      "id": "rot-d1a93d92",
       "date": "2026-12-12",
       "block": "Sábado",
-      "label": "Discursiva 3 (14h): negativa de acesso e portabilidade; depois, português"
-     }
-    ]
-   },
-   {
-    "title": "Semana 3 (14 a 20/12): processo sancionador, dosimetria e transferência internacional",
-    "items": [
+      "label": "Discursiva 3 (14h): negativa de acesso e portabilidade; depois, 25 itens de Regulação (caderno ANPD 3)"
+     },
+     {
+      "id": "rot-67123cc4",
+      "date": "2026-12-13",
+      "block": "Manhã",
+      "label": "Hora extra (10h30): Lei nº 15.352/2026 (revisão) e 25 itens do caderno ANPD 3"
+     },
      {
       "id": "rot-32ba13bf",
       "date": "2026-12-14",
@@ -225,12 +178,6 @@ const TRILHA = [
       "label": "20 min de fichamento; depois, Res. CD/ANPD 1/2021 (fiscalização e processo sancionador)"
      },
      {
-      "id": "rot-d6732c79",
-      "date": "2026-12-15",
-      "block": "Almoço",
-      "label": "Minuta da revisão da Res. 1/2021 (consulta pública)"
-     },
-     {
       "id": "rot-5e453e44",
       "date": "2026-12-15",
       "block": "Noite",
@@ -249,28 +196,27 @@ const TRILHA = [
       "label": "Res. CD/ANPD 4/2023 (dosimetria)"
      },
      {
-      "id": "rot-f6317841",
+      "id": "rot-3781c1a1",
       "date": "2026-12-16",
-      "block": "Almoço",
-      "label": "Minuta da revisão da Res. 4/2023 (Aviso nº 3/2026)"
-     },
+      "block": "Noite",
+      "label": "Trilha da semana (19h às 20h30): Guia de segurança da informação para pequeno porte; Glossário da ANPD e Guia de cookies; Decreto nº 12.881/2026 e Res. CD/ANPD 33/2026 (estrutura)"
+     }
+    ]
+   },
+   {
+    "title": "Semana 3 (17 a 22/12): dosimetria, transferência internacional e recuperação antes do recesso",
+    "items": [
      {
-      "id": "rot-c461ff01",
+      "id": "rot-004a3e43",
       "date": "2026-12-17",
       "block": "Manhã",
-      "label": "Atos administrativos: anulação, revogação e convalidação (mapa com lacunas)"
+      "label": "Atos administrativos: anulação, revogação e convalidação"
      },
      {
       "id": "rot-92dbfef2",
       "date": "2026-12-17",
       "block": "Manhã",
       "label": "Res. CD/ANPD 19/2024 (transferência internacional) e 32/2026 (adequação da UE)"
-     },
-     {
-      "id": "rot-2b6f8f5d",
-      "date": "2026-12-17",
-      "block": "Almoço",
-      "label": "Agenda Regulatória, Mapa de Temas Prioritários e Nota Técnica nº 54/2025"
      },
      {
       "id": "rot-2e7825d8",
@@ -289,12 +235,13 @@ const TRILHA = [
       "date": "2026-12-19",
       "block": "Sábado",
       "label": "Discursiva 4 (14h): incidente comunicado fora do prazo; depois, o checklist Quando o edital sair"
-     }
-    ]
-   },
-   {
-    "title": "Semana 4 (21 e 22/12): recuperação antes do recesso",
-    "items": [
+     },
+     {
+      "id": "rot-011b9a17",
+      "date": "2026-12-20",
+      "block": "Manhã",
+      "label": "Hora extra (10h30): minutas da revisão das Res. 1/2021 e 4/2023; Agenda Regulatória, Mapa de Temas Prioritários e Nota Técnica nº 54/2025"
+     },
      {
       "id": "rot-748ddc8a",
       "date": "2026-12-21",

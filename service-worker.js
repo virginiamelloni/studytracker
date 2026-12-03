@@ -1,5 +1,5 @@
 // Study Tracker PWA: Service Worker v5
-const VERSION    = 'st-v18-revisao';
+const VERSION    = 'st-v19-caderno';
 const CACHE_NAME = 'study-tracker-' + VERSION;
 const APP_FILES  = [
   './',
@@ -7,6 +7,8 @@ const APP_FILES  = [
   './manifest.json',
   './trilha-data.js',
   './trilha.js',
+  './vendor/ts-fsrs.umd.js',
+  './caderno.js',
   './icon-192.png',
   './icon-512.png',
 ];

@@ -88,6 +88,8 @@ button:focus-visible,a:focus-visible,input[type=checkbox]:focus-visible{outline:
 
 <script src="trilha-data.js"></script>
 <script src="trilha.js"></script>
+<script src="vendor/ts-fsrs.umd.js"></script>
+<script src="caderno.js"></script>
 <script>
 // ─── CONSTANTS ────────────────────────────────────────────────────────────────
 const KEY='study-tracker-concursos-v2';
@@ -120,11 +122,11 @@ function getDiscs(){
 // Blocos espelham a rotina do Google Calendar. Sessões antigas (Bloco A/B/C, Extra) continuam legíveis.
 const BLOCK_META = {
   'Manhã':    {sub:'1h45 · 6h',            hint:'Ter a qui: 45 min de matérias gerais e 1h do roteiro da trilha; seg e sex: matérias gerais'},
-  'Almoço':   {sub:'30 min',               hint:'Roteiro da trilha: guias da ANPD e cursos da Enap'},
-  'Noite':    {sub:'1h · 19h',             hint:'Revisão e questões do conteúdo estudado de manhã'},
+  'Almoço':   {sub:'Não usado',            hint:'Desde dezembro de 2026, o almoço é do treino; os guias e cursos da trilha ficam na quarta à noite'},
+  'Noite':    {sub:'19h',                  hint:'Seg: norma da discursiva; ter e qui: itens cronometrados; qua (1h30): guias da ANPD e cursos da Enap'},
   'Sábado':   {sub:'3h · 14h',             hint:'Discursiva e correção; depois meia prova ou português e inglês'},
   'Domingo':  {sub:'2h · 9h30',            hint:'Anki, erradas da semana e itens da disciplina mais fraca'},
-  'Revisão':  {sub:'Revisão espaçada',     hint:'Revisão D+1, D+7 ou D+30 dos erros registrados'},
+  'Revisão':  {sub:'Revisão espaçada',     hint:'Revisão dos dispositivos do caderno de erros marcados para hoje'},
   'Simulado': {sub:'Prova completa',       hint:'Simulado cronometrado com todas as disciplinas'},
   'Outros':   {sub:'Personalizável',       hint:'Fora da rotina: estudo extra, feriado, webinar, leitura avulsa. Dê um nome opcional.'}
 };
@@ -137,7 +139,6 @@ function defaultBlock(){
   if(n.getDay()===6)return 'Sábado';
   if(n.getDay()===0)return 'Domingo';
   if(h<10)return 'Manhã';
-  if(h>=11&&h<15)return 'Almoço';
   return 'Noite';
 }
 const ERR_TYPES = ['Interpretação de enunciado','Gap de conteúdo — não sabia o assunto','Gap de linguagem concursal — sabia mas a formulação confundiu','Erro de atenção / leitura','Desconhecimento de jurisprudência / súmula','Confusão entre institutos similares'];
@@ -145,9 +146,10 @@ const MONTHS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov
 const WEEK_DAYS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 // Meta de horas por dia da semana (0 = domingo), espelhando a rotina do calendário.
 // Meta de 18h15 por semana até a prova (piso de 15h).
-// Seg: manhã 1h45 + noite 1h | Ter e Qui: manhã 1h45 + almoço 30 min + noite 1h | Qua: manhã 1h45 + almoço 30 min
+// Seg, ter e qui: manhã 1h45 + noite 1h | Qua: manhã 1h45 + noite 1h30 (trilha da semana)
 // Sex: manhã 1h45 | Sáb: 3h | Dom: 2h (a revisão semanal de 30 min é planejamento e não entra na conta)
-const DAY_PLAN_H = {0:2, 1:2.75, 2:3.25, 3:2.25, 4:3.25, 5:1.75, 6:3};
+// O almoço é do treino, de segunda a sexta.
+const DAY_PLAN_H = {0:2, 1:2.75, 2:2.75, 3:3.25, 4:2.75, 5:1.75, 6:3};
 const WEEKLY_TARGET_H = Object.values(DAY_PLAN_H).reduce((a,b)=>a+b,0);
 // Início da trilha e recesso sem estudo (dias úteis de 23/12 a 01/01 e o domingo 27/12)
 const TRILHA_INICIO='2026-11-17';
@@ -273,6 +275,7 @@ let S = {
   pending:[],syncing:false,blankCloud:'',
   timerOpen:false,
   trail:{},trailOpen:{roteiro:true},trailFilter:'pendentes',trailCloud:'',
+  caderno:{},cadForm:null,cadCloud:'',cadMsg:'',cadLast:null,cadReveal:'',cadShowAll:false,cadDisc:'',
   form:{
     date: todayISO(), block: defaultBlock(), discipline: 'Direito Constitucional',
     hours: '', questions: '', correct: '', blank: '', conf: emptyConf(), errCounts: {}, errorType: '', notes: ''
@@ -347,6 +350,23 @@ function thisWeekRange(){
 
 // ─── STORAGE ──────────────────────────────────────────────────────────────────
 const PENDING_KEY=KEY+'-pending';
+const BACKUP_KEY=KEY+'-last-backup';
+// Lembrete de backup: a partir de domingo, ou com 7 dias ou mais desde o último, até baixar o arquivo
+function backupDue(){
+  if(!S.sessions.length)return false;
+  let last='';try{last=localStorage.getItem(BACKUP_KEY)||'';}catch(_){}
+  if(!last)return true;
+  const age=ageInDays(last);
+  return age>=7||(new Date().getDay()===0&&age>=1);
+}
+function buildBackupBanner(){
+  if(!backupDue())return'';
+  let last='';try{last=localStorage.getItem(BACKUP_KEY)||'';}catch(_){}
+  return`<div style="${card('margin-bottom:18px;border-color:rgba(235,197,95,.4);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap')}">
+    <div style="font-size:13px;color:#F3EDE7;line-height:1.5">Backup semanal: ${last?'o último foi em '+fmtShort(last):'nenhum backup baixado neste aparelho'}. Baixe o arquivo JSON e guarde fora do navegador.</div>
+    <button onclick="exportData()" style="padding:8px 14px;border-radius:8px;border:1px solid #EBC55F;background:transparent;color:#EBC55F;font-size:12px;white-space:nowrap">Baixar backup</button>
+  </div>`;
+}
 function saveLocal(){
   try{localStorage.setItem(KEY,JSON.stringify({sessions:S.sessions,examDate:S.examDate,userName:S.userName,examName:S.examName,customDiscs:S.customDiscs,setupDone:S.setupDone,trail:S.trail}))}catch(_){}
 }
@@ -369,6 +389,7 @@ function load(){
     }}
   }catch(_){}
   try{const pr=JSON.parse(localStorage.getItem(PENDING_KEY)||'[]');if(Array.isArray(pr))S.pending=pr;}catch(_){}
+  if(typeof cadLoad==='function')cadLoad();
   // Verifica credenciais Supabase
   S.sbUrl=localStorage.getItem(SB_URL)||'';
   S.sbKey=localStorage.getItem(SB_KEY_)||'';
@@ -383,12 +404,15 @@ function clearAll(){
   saveLocal();queueOp({op:'deleteAll'});render();
 }
 function exportData(){
-  const data=JSON.stringify({sessions:S.sessions,examDate:S.examDate,examName:S.examName,userName:S.userName,customDiscs:S.customDiscs,trail:S.trail,exportedAt:new Date().toISOString()},null,2);
+  const data=JSON.stringify({sessions:S.sessions,examDate:S.examDate,examName:S.examName,userName:S.userName,customDiscs:S.customDiscs,trail:S.trail,caderno:S.caderno,exportedAt:new Date().toISOString()},null,2);
   const blob=new Blob([data],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download='study-tracker-backup-'+todayISO()+'.json';a.click();
-  URL.revokeObjectURL(url);
+  // Revogar na hora cancela o download em alguns navegadores
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  try{localStorage.setItem(BACKUP_KEY,todayISO());}catch(_){}
+  if(S.view==='dashboard')render();
 }
 function importData(){
   const inp=document.createElement('input');
@@ -407,8 +431,13 @@ function importData(){
         if(p.userName)S.userName=p.userName;
         if(Array.isArray(p.customDiscs))S.customDiscs=p.customDiscs;
         if(p.trail&&typeof p.trail==='object')S.trail=p.trail;
+        if(typeof cadSave==='function'&&p.caderno&&typeof p.caderno==='object'&&!Array.isArray(p.caderno)){
+          const now=Date.now();const next={...p.caderno};
+          Object.values(S.caderno).forEach(it=>{if(it&&!next[it.id]&&!it.x)next[it.id]={...it,x:true,u:now};});
+          S.caderno=next;cadSave();
+        }
         saveLocal();
-        S.pending=[{op:'deleteAll'},...S.sessions.map(s=>({op:'upsert',s})),...Object.entries(S.trail).map(([id,v])=>({op:'trailUpsert',id,v}))];
+        S.pending=[{op:'deleteAll'},...S.sessions.map(s=>({op:'upsert',s})),...Object.entries(S.trail).map(([id,v])=>({op:'trailUpsert',id,v})),...Object.entries(S.caderno).map(([id,v])=>({op:'cadUpsert',id,v}))];
         savePending();flushPending();
         render();flash('Dados importados');
       }catch(err){alert('Erro ao importar: '+err.message);}
@@ -457,6 +486,9 @@ async function flushPending(){
         // Sem a tabela da trilha no Supabase, a marcação fica só local e a fila segue (não trava as sessões)
         try{await sbReq('trail_progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(trailToDB(op.id,op.v))});}
         catch(err){if(trailMissingTable(err))S.trailCloud='missing';else throw err;}
+      }else if(op.op==='cadUpsert'){
+        // Sem a tabela review_items no Supabase, o caderno fica só local e a fila segue
+        if(typeof cadPush==='function')await cadPush(op);
       }
       S.pending.shift();savePending();
     }
@@ -491,6 +523,7 @@ async function connectSb(){
     S.sessions=[...byId.values()].sort((a,b)=>b.id-a.id);
     saveLocal();
     await trailPull();
+    if(typeof cadPull==='function')await cadPull();
     S.sbStatus='connected';S.sbError=S.pending.length>0?'alterações pendentes de envio':'';
     if(S.view==='setup')S.view='dashboard';
   }catch(err){
@@ -565,21 +598,6 @@ function computed(){
   const active=last35.filter(d=>byDate[d]);
   const avgH=active.length>0?(active.reduce((a,d)=>a+(byDate[d]||[]).reduce((b,x)=>b+x.hours,0),0)/active.length).toFixed(1):'0.0';
 
-  // Revisão espaçada D+1, D+7 e D+30, com janelas de tolerância para dias sem estudo
-  const SR_STAGES=[{tag:'D+1',min:1,max:2},{tag:'D+7',min:7,max:9},{tag:'D+30',min:30,max:33}];
-  const srDate=daysAgoISO(7);
-  const spaced=[];
-  for(const x of sessions){
-    if(!(x.questions>0&&x.correct<x.questions))continue;
-    const xw=wrongOf(x);
-    const age=ageInDays(x.date);
-    const stg=SR_STAGES.find(t=>age>=t.min&&age<=t.max);
-    if(!stg)continue;
-    const due=localISO(new Date(new Date(x.date+'T12:00:00').getTime()+stg.min*864e5));
-    const watered=sessions.some(y=>y.id!==x.id&&y.discipline===x.discipline&&y.block==='Revisão'&&y.date>=due);
-    spaced.push({...x,stage:stg.tag,watered,dc:discMeta(x.discipline).color,errRate:Math.round((xw/x.questions)*100)});
-  }
-  spaced.sort((a,b)=>SR_STAGES.findIndex(t=>t.tag===a.stage)-SR_STAGES.findIndex(t=>t.tag===b.stage)||b.errRate-a.errRate);
 
   // Skill map
   const skillMap=getDiscs().map(d=>{
@@ -742,22 +760,22 @@ function computed(){
     return a.liq - b.liq;
   });
 
-  const thirstyBy={};
-  for(const x of spaced)if(!x.watered)thirstyBy[x.discipline]=thirstyBy[x.discipline]||x.stage;
+  // Sede do pomar: dispositivos do caderno de erros com revisão para hoje, por disciplina
+  const thirstyBy=typeof cadDueByDisc==='function'?cadDueByDisc():{};
   const orchard=getDiscs().map(d=>{
     const ds=sessions.filter(x=>x.discipline===d.name);
     const th=ds.reduce((a,x)=>a+x.hours,0),tq=ds.reduce((a,x)=>a+x.questions,0),tc=ds.reduce((a,x)=>a+x.correct,0),tb=ds.reduce((a,x)=>a+(x.blank||0),0);
     const liq=liqRate(tq,tc,tb);
     const size=th<=0?0:th<1?1:th<4?2:th<10?3:4;
     const flowers=liq==null?0:liq>=0.7?2:liq>=0.4?1:0;
-    return{name:d.name,color:d.color,th,tq,liq,size,flowers,thirsty:thirstyBy[d.name]||'',st:statusFor(liq==null?0:liq,tq>0)};
+    return{name:d.name,color:d.color,th,tq,liq,size,flowers,thirsty:thirstyBy[d.name]||0,st:statusFor(liq==null?0:liq,tq>0)};
   });
   const discSec=(typeof TRILHA!=='undefined')?TRILHA.find(x=>x.key==='disc'):null;
   const discDone=discSec?trailItems(discSec).map(i=>S.trail[i.id]).filter(t=>t&&t.d):[];
   const discGood=discDone.filter(t=>t.n!==''&&t.n!=null&&+String(t.n).replace(',','.')>=6).length;
   const simCount=sessions.filter(x=>x.block==='Simulado').length;
   const conquest={done:discDone.length,good:discGood,sims:simCount,size:discDone.length===0&&simCount===0?0:discDone.length<2?1:discDone.length<4?2:discDone.length<8?3:4};
-  return{streak,studyDays,totalHours,xp,level,xpInLevel,heatmap,avgH,spaced,srDate,skillMap,hist,discBars,daily14,errBars,maxErr,fpct,fpctSt,fcOverflow,fbOverflow,fliq,canSave,saveHint,fh,fq:isNaN(fq)?'':fq,fc:isNaN(fc)?'':fc,weekHours,weekDaysStudied,weekDaysDots,evRangeLabel,trend,forecast,priority,confStrat,weekStats,trailHeat,orchard,conquest,weekTarget};
+  return{streak,studyDays,totalHours,xp,level,xpInLevel,heatmap,avgH,skillMap,hist,discBars,daily14,errBars,maxErr,fpct,fpctSt,fcOverflow,fbOverflow,fliq,canSave,saveHint,fh,fq:isNaN(fq)?'':fq,fc:isNaN(fc)?'':fc,weekHours,weekDaysStudied,weekDaysDots,evRangeLabel,trend,forecast,priority,confStrat,weekStats,trailHeat,orchard,conquest,weekTarget};
 }
 
 // ─── VISUAL HELPERS ───────────────────────────────────────────────────────────
@@ -790,9 +808,9 @@ function buildHeader(){
     </div>
   </div>
   <nav class="main-nav" style="display:flex;gap:6px;padding:5px;border:1px solid rgba(243,237,231,.08);background:rgba(27,23,20,.65)">
-    ${['dashboard','trilha','session','history','progress'].map((k,i)=>{
-      const labels=['Dashboard','Trilha','Nova sessão','Histórico','Evolução'];
-      const short=['Painel','Trilha','Sessão','Histórico','Evolução'];
+    ${['dashboard','trilha','caderno','session','history','progress'].map((k,i)=>{
+      const labels=['Dashboard','Trilha','Caderno','Nova sessão','Histórico','Evolução'];
+      const short=['Painel','Trilha','Caderno','Sessão','Histórico','Evolução'];
       return`<button class="nav-btn" onclick="setView('${k}')" ${v===k?'aria-current="page"':''} style="padding:9px 16px;${navStyle(v===k)};font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:11px;letter-spacing:.04em;"><span class="lbl-full">${labels[i]}</span><span class="lbl-short">${short[i]}</span></button>`;
     }).join('')}
   </nav>
@@ -866,21 +884,6 @@ function buildDashboard(c){
     </div>`).join('')}</div>`;
 
 
-  // Spaced review
-  let spacedHtml=c.spaced.length===0
-    ?`<div style="padding:20px;text-align:center;border:1px solid rgba(243,237,231,.08)"><div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">// nenhum erro pendente neste ciclo</div><div style="font-size:11px;color:#B3A79C;margin-top:6px">Nada a revisar nas janelas D+1, D+7 e D+30.</div></div>`
-    :'';
-  c.spaced.forEach(item=>{
-    spacedHtml+=`<div style="border:1px solid rgba(243,237,231,.08);background:rgba(243,237,231,.08);padding:12px;border-left:3px solid ${item.dc};margin-bottom:8px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-        <span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:12px;color:#F3EDE7"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#EBC55F;border:1px solid rgba(235,197,95,.4);padding:1px 5px;margin-right:6px">${item.stage}</span>${e(item.discipline)} <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C">${fmtShort(item.date)}</span></span>
-        <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:${item.watered?'#7BC8A4':'#EF5A57'}">${item.watered?'regada':item.errRate+'% erro'}</span>
-      </div>
-      <div style="font-size:12px;color:#B3A79C;line-height:1.5">${e(item.notes)}</div>
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;margin-top:5px">${e(errLabel(item))} — ${e(item.block)}</div>
-    </div>`;
-  });
-
   // Skill map
   let sh='';
   c.skillMap.forEach(s=>{
@@ -903,8 +906,10 @@ function buildDashboard(c){
     <div style="font-size:13px;color:#B3A79C">${fmtLong(today)}<span class="motiv-card"> · ${e(PHRASES[S.phraseIdx])}</span></div>
     <h1 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:26px;letter-spacing:-.01em;color:#F3EDE7;margin-top:4px">${(h=>h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')(new Date().getHours())}${S.userName?', '+e(S.userName):''}</h1>
   </div>
+  ${buildBackupBanner()}
   ${heroHtml}
   ${buildTrailDashCard()}
+  ${typeof buildCadernoDashCard==='function'?buildCadernoDashCard():''}
   <div style="${card('margin-bottom:18px')}">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       <div>${sectionTag('// progresso da semana')}<h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:16px;color:#F3EDE7">Jardim da semana</h2><div style="font-size:12px;color:#B3A79C;margin-top:4px">Cada dia de estudo planta um pé de café: um quarto da meta vira muda, metade vira pé de café, a meta inteira dá cerejas.</div></div>
@@ -930,28 +935,21 @@ function buildDashboard(c){
   <div style="${card('margin-bottom:18px')}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:6px">
       <h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:17px;color:#F3EDE7">Pomar das disciplinas</h2>
-      <div style="font-size:12px;color:#B3A79C">porte = horas · flores = líquido Cebraspe · gota = revisão pendente</div>
+      <div style="font-size:12px;color:#B3A79C">porte = horas · flores = líquido Cebraspe · gota = revisão pendente no caderno</div>
     </div>
-    <div style="font-size:12px;color:#B3A79C;margin-bottom:14px">Cada disciplina é uma tangerineira. Botões a partir de 40% de líquido, flores abertas a partir de 70%. Uma revisão pendente deixa a árvore com sede; registrar a sessão no bloco Revisão rega a árvore.</div>
+    <div style="font-size:12px;color:#B3A79C;margin-bottom:14px">Cada disciplina é uma tangerineira. Botões a partir de 40% de líquido, flores abertas a partir de 70%. Quando a disciplina tem dispositivos do caderno de erros para revisar hoje, a árvore fica com sede; revisar esses dispositivos rega a árvore.</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
       ${c.orchard.map(o=>`<div style="border:1px solid ${o.thirsty?'rgba(122,182,224,.45)':'#2B251F'};border-radius:10px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0">
         ${tangerineSVG({size:o.size,flowers:o.flowers,thirsty:!!o.thirsty},96)}
         <div style="font-size:12px;font-weight:600;color:#F3EDE7;text-align:center;line-height:1.3">${e(o.name)}</div>
         <div style="font-size:11px;color:#B3A79C;text-align:center">${fmtH(o.th)} h${o.tq>0?' · líq. '+liqLabel(o.liq):''}</div>
-        ${o.thirsty?`<button onclick="regar('${jsq(o.name)}')" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(122,182,224,.6);background:transparent;color:#9CCBEB;font-size:11px">Regar (${o.thirsty})</button>`:`<div style="font-size:11px;color:${o.st.color}">${o.st.label}</div>`}
+        ${o.thirsty?`<button onclick="regar('${jsq(o.name)}')" title="${o.thirsty} ${o.thirsty===1?'dispositivo':'dispositivos'} para revisar hoje" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(122,182,224,.6);background:transparent;color:#9CCBEB;font-size:11px">Regar (${o.thirsty})</button>`:`<div style="font-size:11px;color:${o.st.color}">${o.st.label}</div>`}
       </div>`).join('')}
       <div style="border:1px solid #3A322B;border-radius:10px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;background:#1F1A16">
         ${tangerineSVG({size:c.conquest.size,flowers:0,fruits:c.conquest.good,rare:c.conquest.sims},96)}
         <div style="font-size:12px;font-weight:600;color:#F3EDE7;text-align:center">Conquistas</div>
         <div style="font-size:11px;color:#B3A79C;text-align:center;line-height:1.4">${c.conquest.good} ${c.conquest.good===1?'tangerina':'tangerinas'} (discursiva nota 6+)<br>${c.conquest.sims} ${c.conquest.sims===1?'flor dourada':'flores douradas'} (simulado)</div>
       </div>
-    </div>
-  </div>
-  <div style="margin-bottom:18px">
-    <div style="${card()}">
-      <h2 style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:17px;color:#F3EDE7;margin-bottom:4px">Revisão espaçada</h2>
-      <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#B3A79C;margin-bottom:14px">Erros de 1, 7 e 30 dias atrás aguardando reforço</div>
-      <div style="max-height:220px;overflow-y:auto">${spacedHtml}</div>
     </div>
   </div>
   <details class="more-stats" style="margin-top:18px">
@@ -1134,6 +1132,7 @@ function buildHistory(c){
         <div><span style="display:inline-block;padding:4px 8px;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:11px;color:${h.pctColor};border:1px solid ${h.pctColor}">${h.pctLabel}</span>${h.liqLabel?`<div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:#DDD3C9;margin-top:4px" title="Líquido Cebraspe: certas menos erradas, sobre o total">líq. ${h.liqLabel}</div>`:''}</div>
         <div style="font-size:12px;color:#B3A79C;line-height:1.5;max-height:38px;overflow:hidden">${e(h.notes)||'—'}</div>
         <div style="display:flex;gap:4px;justify-content:flex-end">
+          ${typeof cadDoubtOf==='function'&&(wrongOf(h)>0||cadDoubtOf(h)>0)?`<button class="edit-btn" onclick="cadFromSession(${h.id})" title="Registrar no caderno os dispositivos errados ou acertados com dúvida nesta sessão">+ caderno</button>`:''}
           <button class="edit-btn" onclick="editSession(${h.id})" title="Editar sessão">✎ editar</button>
           <button class="del-btn" onclick="deleteSession(${h.id})" title="Excluir sessão">✕</button>
         </div>
@@ -1574,6 +1573,7 @@ function render(){
   else if(S.view==='session')vHtml=buildSession(c);
   else if(S.view==='history')vHtml=buildHistory(c);
   else if(S.view==='trilha')vHtml=buildTrilha();
+  else if(S.view==='caderno')vHtml=typeof buildCaderno==='function'?buildCaderno():`<div class="view-content"><div style="${card()}">O caderno não carregou. Recarregue a página com internet.</div></div>`;
   else vHtml=buildEvolucao(c);
   const isOnboarding = !S.setupDone && S.sessions.length===0 && S.view!=='setup';
   const headerHtml = isOnboarding ? '' : buildHeader();
@@ -1601,7 +1601,8 @@ function render(){
 function flash(msg){S.flash=true;S.flashMsg=msg;render();setTimeout(()=>{S.flash=false;S.flashMsg='';render();},2400);}
 
 // ─── ACTIONS ──────────────────────────────────────────────────────────────────
-function regar(disc){S.editId=null;S.form={...S.form,block:'Revisão',discipline:disc,date:todayISO()};setView('session');}
+// Regar = revisar no caderno os dispositivos da disciplina com revisão para hoje
+function regar(disc){S.cadDisc=disc;S.cadReveal='';setView('caderno');}
 function setView(v){S.view=v;S.flash=false;render();window.scrollTo(0,0)}
 function toggleTimer(){S.timerOpen=!S.timerOpen;render()}
 function setForm(k,v){S.form={...S.form,[k]:v};render()}
@@ -1641,7 +1642,6 @@ function updateLiqDisplay(){
   const cs=document.getElementById('conf-summary');if(cs)cs.innerHTML=confSummary(S.form);
   const es=document.getElementById('err-summary');if(es)es.innerHTML=errSummary(S.form);
 }
-function errLabel(x){const ec=x.errCounts;if(!ec)return x.errorType||'';const k=Object.keys(ec).length;return(x.errorType||'')+(k>1?' +'+(k-1)+(k-1===1?' tipo':' tipos'):'');}
 function errSummary(f){
   const q=parseInt(f.questions,10)||0,c=Math.min(parseInt(f.correct,10)||0,q),b=parseInt(f.blank,10)||0,w=Math.max(0,q-c-b);
   const ec=errNums(f.errCounts);const tot=ec?Object.values(ec).reduce((a,v)=>a+v,0):0;
@@ -1700,6 +1700,7 @@ function saveSession(){
   S.sessions=[sess,...S.sessions];
   S.form={date:todayISO(),block:f.block,discipline:f.discipline||getDiscs()[0]?.name||'',hours:'',questions:'',correct:'',blank:'',conf:emptyConf(),errCounts:{},errorType:'',notes:''};
   saveLocal();
+  if(typeof cadAfterSession==='function')cadAfterSession(sess);
   flash('▲ SESSÃO REGISTRADA +'+Math.round(hours*10)+' XP');
   queueOp({op:'upsert',s:sess});
 }
